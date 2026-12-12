@@ -35,6 +35,16 @@ All rights reserved.
 
 ### App
 
+#### `Setup`
+Use the Node.js version in [`app/.nvmrc`](app/.nvmrc) and install `corepack`.
+
+```sh
+npm install --global corepack
+corepack enable
+cd app
+yarn install
+```
+
 #### `yarn dev`
 
 Runs the app in development mode.<br />
