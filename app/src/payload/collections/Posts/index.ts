@@ -66,6 +66,7 @@ export const Posts: CollectionConfig = {
               }),
               label: false,
               required: true,
+              admin: { disableListColumn: true },
             },
           ],
           label: 'Content',
