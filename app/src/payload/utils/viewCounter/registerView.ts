@@ -2,10 +2,10 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 
 import { getPayload } from 'payload';
+import { generateObjectIdHex } from 'payload/shared';
 import config from '@payload-config';
 import { parseISO, differenceInMilliseconds } from 'date-fns';
 import { sql, and, eq } from 'drizzle-orm';
-import ObjectID from 'bson-objectid';
 import { EXPIRY_IN_MS } from './constants';
 import { isCrawler } from './isCrawler';
 import { RegisterViewProps } from './types';
@@ -80,7 +80,7 @@ export const registerView = async ({ postId, ipAddress, userAgent }: RegisterVie
     const newViewsCacheEntry = {
       _order: 1, // TODO: Can we remove this entirely, since we don't care or use this ordering
       _parentID: postId,
-      id: new ObjectID().toHexString(),
+      id: generateObjectIdHex(),
       ipAddress: ipAddress,
       timestamp: new Date().toISOString(),
     };

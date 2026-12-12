@@ -9,6 +9,7 @@ const commitHash = execSync('git rev-parse --short HEAD', {
 }).trim();
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   // cacheComponents: true, // TODO: Explore migrating to this over experimental.useCache
   cacheLife: {
     alwaysCheck15m: {
@@ -43,6 +44,7 @@ const nextConfig: NextConfig = {
     NEXT_TELEMETRY_DISABLED: '1',
   },
   experimental: {
+    agentUpgrade: false,
     useCache: true,
     serverActions: {
       bodySizeLimit: '3mb' /* Support larger sized chunked updates in Payload */,

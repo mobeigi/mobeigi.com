@@ -163,7 +163,7 @@ export const validationHook: CollectionBeforeValidateHook = async ({ data, req, 
           author: akismetAuthor,
           date: comment.createdAt ? new Date(comment.createdAt) : null,
           content: commentTextContent,
-          type: CommentType.comment,
+          type: CommentType.Comment,
         });
 
         let akismetCheckResult;
@@ -178,7 +178,7 @@ export const validationHook: CollectionBeforeValidateHook = async ({ data, req, 
           });
         }
 
-        if (akismetCheckResult === CheckResult.spam) {
+        if (akismetCheckResult === CheckResult.Spam) {
           throw new ValidationError({
             collection: 'comments',
             errors: [],
