@@ -44,4 +44,10 @@ export const customUrlResolvers: Record<
   'payload-kv': () => {
     throw new Error('Function not implemented.');
   },
+  'view-counter-cache': () => {
+    throw new Error('Function not implemented.');
+  },
+  'view-counter-totals': () => {
+    throw new Error('Function not implemented.');
+  },
 };

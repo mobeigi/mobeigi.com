@@ -2,6 +2,7 @@ import HomePage from '@/containers/HomePage';
 import { getPayload } from 'payload';
 import config from '@payload-config';
 import { mapPostToPostMeta } from '@/utils/payload/server';
+import { getViewCounts } from 'payload-view-counter';
 import { BlogPostMeta, BlogPostRelatedMeta } from '@/types/blog';
 import { sortBlogPostMetaByPublishedAtDate } from '@/utils/blog/post';
 import { generateBreadcrumbs } from './breadcrumbs';
@@ -24,10 +25,11 @@ const Home = async () => {
     sort: '-publishedAt',
   });
 
+  const viewCounts = await getViewCounts(payload, { collection: 'posts', ids: posts.docs.map(({ id }) => id) });
   const blogPostMetas = (
     await Promise.all(
       posts.docs.map(async (post) => {
-        const postMeta = await mapPostToPostMeta(post);
+        const postMeta = await mapPostToPostMeta(post, viewCounts.get(String(post.id)) ?? 0);
         if (!postMeta) {
           console.warn('postMeta should not be null.');
           return null;

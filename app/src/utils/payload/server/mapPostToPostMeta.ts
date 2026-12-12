@@ -6,7 +6,7 @@ import { BlogPostPostMeta, Category } from '@/types/blog';
 /**
  * Maps Payload blog post to post meta.
  */
-export const mapPostToPostMeta = async (payloadPost: PayloadPost): Promise<BlogPostPostMeta | null> => {
+export const mapPostToPostMeta = async (payloadPost: PayloadPost, views: number): Promise<BlogPostPostMeta | null> => {
   if (!payloadPost.publishedAt || !payloadPost.category || !payloadPost.slug) {
     console.warn('Required blog post fields are not provided or are invalid.', payloadPost);
     return null;
@@ -38,7 +38,7 @@ export const mapPostToPostMeta = async (payloadPost: PayloadPost): Promise<BlogP
     excerpt: payloadPost.excerpt,
     slug: payloadPost.slug,
     url: blogPostUrl,
-    views: payloadPost.views || 0,
+    views,
     category: category,
     commentsEnabled: payloadPost.commentsEnabled ?? true,
   };

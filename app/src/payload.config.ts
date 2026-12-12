@@ -2,20 +2,20 @@ import { buildConfig } from 'payload';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import sharp from 'sharp';
-import cron from 'node-cron';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { lexicalEditor, HTMLConverterFeature, EXPERIMENTAL_TableFeature } from '@payloadcms/richtext-lexical';
 import { seoPlugin } from '@payloadcms/plugin-seo';
 import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs';
 import { redirectsPlugin } from '@payloadcms/plugin-redirects';
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer';
-import { pruneViewsCache } from '@payload/utils/viewCounter';
+import { viewCounterPlugin } from 'payload-view-counter';
 
 import { Users } from '@payload/collections/Users';
 import { Media } from '@payload/collections/Media';
 import { Files } from '@payload/collections/Files';
 import { PrivateFiles } from '@payload/collections/PrivateFiles';
 import { Posts } from '@payload/collections/Posts';
+import { revalidatePost } from '@payload/collections/Posts/hooks/revalidatePost';
 import { Category } from '@payload/collections/Category';
 import { Comments } from '@payload/collections/Comments';
 import { Projects } from '@payload/collections/Projects';
@@ -99,18 +99,25 @@ export default buildConfig({
         },
       },
     }),
+    viewCounterPlugin({
+      trustForwardedFor: true,
+      collections: {
+        posts: {
+          counters: [{ name: 'views', excludeCrawlers: true, dedupe: {} }],
+          canEdit: () => true,
+          afterManualCountUpdate: async ({ req, id }) => {
+            const post = await req.payload.findByID({
+              collection: 'posts',
+              id,
+              depth: 0,
+              disableErrors: true,
+              overrideAccess: false,
+              req,
+            });
+            if (post) await revalidatePost(req, post);
+          },
+        },
+      },
+    }),
   ],
-  onInit(payload) {
-    cron.schedule('0 * * * *', () => {
-      payload.logger.info('Running cron job to prune views cache...');
-      void (async () => {
-        try {
-          await pruneViewsCache();
-          payload.logger.info('Views cache pruning completed successfully.');
-        } catch (error) {
-          payload.logger.error({ error, msg: 'Error during views cache pruning' });
-        }
-      })();
-    });
-  },
 });
