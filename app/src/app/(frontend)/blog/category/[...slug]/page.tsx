@@ -5,6 +5,7 @@ import config from '@payload-config';
 import { Category as PayloadCategory } from '@/payload-types';
 import { notFound } from 'next/navigation';
 import { mapPostToPostMeta } from '@/utils/payload/server';
+import { getViewCounts } from 'payload-view-counter';
 import { BlogPostMeta, BlogPostRelatedMeta, Category } from '@/types/blog';
 import { sortBlogPostMetaByPublishedAtDate } from '@/utils/blog/post';
 import { joinUrl } from '@/utils/url';
@@ -87,10 +88,11 @@ const getCategoryData = async (payloadCategory: PayloadCategory) => {
     pagination: false,
   });
 
+  const viewCounts = await getViewCounts(payload, { collection: 'posts', ids: payloadPosts.docs.map(({ id }) => id) });
   const blogPostMetas = (
     await Promise.all(
       payloadPosts.docs.map(async (post) => {
-        const postMeta = await mapPostToPostMeta(post);
+        const postMeta = await mapPostToPostMeta(post, viewCounts.get(String(post.id)) ?? 0);
         if (!postMeta) {
           console.warn('postMeta should not be null.');
           return null;

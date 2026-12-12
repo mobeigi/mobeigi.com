@@ -18,8 +18,6 @@ import { Code } from '@payload/blocks/Code/config';
 import { MediaBlock } from '@payload/blocks/MediaBlock/config';
 import { File } from '@/payload/blocks/File/config';
 import { Embed } from '@payload/blocks/Embed/config';
-import { noone } from '@/payload/access/noone';
-import { toFieldAccess } from '@/payload/utils/access';
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
@@ -30,7 +28,7 @@ export const Posts: CollectionConfig = {
     update: authenticated,
   },
   admin: {
-    defaultColumns: ['title', 'slug', 'updatedAt'],
+    defaultColumns: ['title', 'slug', 'updatedAt', 'viewsLive'],
     useAsTitle: 'title',
   },
   timestamps: true,
@@ -66,6 +64,7 @@ export const Posts: CollectionConfig = {
               }),
               label: false,
               required: true,
+              admin: { disableListColumn: true },
             },
           ],
           label: 'Content',
@@ -154,39 +153,6 @@ export const Posts: CollectionConfig = {
           },
         ],
       },
-    },
-    {
-      name: 'views',
-      type: 'number',
-      defaultValue: 0,
-      admin: {
-        position: 'sidebar',
-      },
-    },
-    {
-      name: 'viewsCache',
-      type: 'array',
-      // Avoid exposing this field on read to prevent potential performance issues due to its large size.
-      hidden: true,
-      admin: {
-        hidden: true,
-      },
-      access: {
-        // Avoid exposing this field on read to prevent potential performance issues due to its large size.
-        read: toFieldAccess(noone),
-      },
-      fields: [
-        {
-          name: 'ipAddress',
-          type: 'text',
-          required: true,
-        },
-        {
-          name: 'timestamp',
-          type: 'date',
-          required: true,
-        },
-      ],
     },
     {
       name: 'category',

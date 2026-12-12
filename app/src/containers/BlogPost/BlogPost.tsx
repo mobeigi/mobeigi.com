@@ -12,7 +12,7 @@ import { BlogPostProps } from './types';
 import Sidebar from './Sidebar';
 import CommentSection from './CommentSection';
 import { serializeLexical } from '@/payload/lexical/serializeLexical';
-import RegisterView from './RegisterView';
+import { RegisterView } from 'payload-view-counter/client';
 import EngagementSection from './EngagementSection';
 
 export const BlogPost = ({ meta, content, externalDiscussions, comments }: BlogPostProps) => {
@@ -20,7 +20,7 @@ export const BlogPost = ({ meta, content, externalDiscussions, comments }: BlogP
 
   return (
     <>
-      <RegisterView postId={meta.post.id} />
+      <RegisterView collection="posts" id={meta.post.id} />
       <BlogPostContainer>
         <BlogPostArticle>
           <BlogSummaryWrapper>

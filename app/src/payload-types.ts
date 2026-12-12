@@ -76,6 +76,8 @@ export interface Config {
     comments: Comment;
     projects: Project;
     redirects: Redirect;
+    'view-counter-cache': ViewCounterCache;
+    'view-counter-totals': ViewCounterTotal;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -92,6 +94,8 @@ export interface Config {
     comments: CommentsSelect<false> | CommentsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
+    'view-counter-cache': ViewCounterCacheSelect<false> | ViewCounterCacheSelect<true>;
+    'view-counter-totals': ViewCounterTotalsSelect<false> | ViewCounterTotalsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -276,14 +280,6 @@ export interface Post {
     description?: string | null;
   };
   publishedAt?: string | null;
-  views?: number | null;
-  viewsCache?:
-    | {
-        ipAddress: string;
-        timestamp: string;
-        id?: string | null;
-      }[]
-    | null;
   category?: (number | null) | Category;
   authors?: (number | User)[] | null;
   slug?: string | null;
@@ -414,6 +410,29 @@ export interface Redirect {
   };
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "view-counter-cache".
+ */
+export interface ViewCounterCache {
+  id: number;
+  targetCollection: string;
+  targetId: string;
+  counterName: string;
+  visitorKey: string;
+  expiresAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "view-counter-totals".
+ */
+export interface ViewCounterTotal {
+  id: number;
+  targetCollection: string;
+  targetId: string;
+  counterName: string;
+  total: number;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -622,14 +641,6 @@ export interface PostsSelect<T extends boolean = true> {
         description?: T;
       };
   publishedAt?: T;
-  views?: T;
-  viewsCache?:
-    | T
-    | {
-        ipAddress?: T;
-        timestamp?: T;
-        id?: T;
-      };
   category?: T;
   authors?: T;
   slug?: T;
@@ -720,6 +731,27 @@ export interface RedirectsSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "view-counter-cache_select".
+ */
+export interface ViewCounterCacheSelect<T extends boolean = true> {
+  targetCollection?: T;
+  targetId?: T;
+  counterName?: T;
+  visitorKey?: T;
+  expiresAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "view-counter-totals_select".
+ */
+export interface ViewCounterTotalsSelect<T extends boolean = true> {
+  targetCollection?: T;
+  targetId?: T;
+  counterName?: T;
+  total?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

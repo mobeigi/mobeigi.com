@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { BlogPostProps } from '@/containers/BlogPost';
 import { BlogPostContent, BlogPostMeta, BlogPostRelatedMeta, ExternalDiscussion } from '@/types/blog';
 import { mapPostToPostMeta, mapComments } from '@/utils/payload/server';
+import { getViewCount } from 'payload-view-counter';
 import { getCategorySlugUrl } from '@/utils/payload/shared';
 import { countTotalComments } from '@/utils/blog/comments';
 import { joinUrl } from '@/utils/url';
@@ -72,7 +73,9 @@ const transformPostToBlogPostProps = async (post: PayloadPost): Promise<BlogPost
   'use cache';
   cacheLife('alwaysCheck15m');
 
-  const postMeta = await mapPostToPostMeta(post);
+  const payload = await getPayload({ config });
+  const views = await getViewCount(payload, { collection: 'posts', id: post.id });
+  const postMeta = await mapPostToPostMeta(post, views);
   if (!postMeta) {
     console.warn('postMeta should not be null.');
     return null;
@@ -81,10 +84,6 @@ const transformPostToBlogPostProps = async (post: PayloadPost): Promise<BlogPost
   const content: BlogPostContent = {
     body: post.content,
   };
-
-  const payload = await getPayload({
-    config,
-  });
 
   const externalDiscussions: ExternalDiscussion[] =
     post.externalDiscussions?.map((externalDiscussion) => ({

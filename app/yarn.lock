@@ -11811,6 +11811,7 @@ __metadata:
     "@payloadcms/plugin-redirects": "npm:3.96.0"
     "@payloadcms/plugin-seo": "npm:3.96.0"
     "@payloadcms/richtext-lexical": "npm:3.96.0"
+    "@payloadcms/ui": "npm:3.96.0"
     "@react-email/components": "npm:^1.0.12"
     "@react-email/render": "npm:^2.3.1"
     "@svgr/webpack": "npm:^8.1.0"
@@ -11823,7 +11824,6 @@ __metadata:
     "@types/react": "npm:19.3.3"
     "@types/react-dom": "npm:19.3.0"
     "@types/validator": "npm:^13.15.11"
-    crawler-user-agents: "npm:^1.89.0"
     cross-env: "npm:^10.1.0"
     date-fns: "npm:^4.4.0"
     echarts: "npm:^6.1.0"
@@ -11843,8 +11843,8 @@ __metadata:
     lodash-es: "npm:^4.18.1"
     next: "npm:16.5.1"
     next-themes: "npm:^0.4.6"
-    node-cron: "npm:^4.6.0"
     payload: "npm:3.96.0"
+    payload-view-counter: "npm:1.0.0"
     prettier: "npm:^3.10.2"
     react: "npm:19.3.1"
     react-dom: "npm:19.3.1"
@@ -11989,13 +11989,6 @@ __metadata:
   dependencies:
     node-gyp: "npm:latest"
   checksum: 10c0/fb32a206276d608037fa1bcd7e9921e177fe992fc610d098aa3128baca3c0050fc1e014fa007e9b3874cf865ddb4f5bd9f43ccb7cbbbe4efaff6a83e920b17e9
-  languageName: node
-  linkType: hard
-
-"node-cron@npm:^4.6.0":
-  version: 4.6.0
-  resolution: "node-cron@npm:4.6.0"
-  checksum: 10c0/6523219aedd60441b43acb65670d98751a875185d88666d32ee62b044f15ffdd6a5d5422f0a060a324df918990f218fe9e400bf1db54d308a72642e396a1fbd2
   languageName: node
   linkType: hard
 
@@ -12396,6 +12389,24 @@ __metadata:
   version: 4.0.0
   resolution: "path-type@npm:4.0.0"
   checksum: 10c0/666f6973f332f27581371efaf303fd6c272cc43c2057b37aa99e3643158c7e4b2626549555d88626e99ea9e046f82f32e41bbde5f1508547e9a11b149b52387c
+  languageName: node
+  linkType: hard
+
+"payload-view-counter@npm:1.0.0":
+  version: 1.0.0
+  resolution: "payload-view-counter@npm:1.0.0"
+  dependencies:
+    crawler-user-agents: "npm:^1.89.0"
+    croner: "npm:10.0.1"
+    to-snake-case: "npm:^1.0.0"
+  peerDependencies:
+    "@payloadcms/db-postgres": ^3.83.0
+    "@payloadcms/ui": ^3.83.0
+    next: ^15.0.0 || ^16.0.0
+    payload: ^3.83.0
+    react: ^19.0.0
+    react-dom: ^19.0.0
+  checksum: 10c0/3cc8722f3e71994a996223ee259d7b5a6fdd14b8c03b0a4d8072999fbaa2ef62978ea62a74d782eb1dde8c3482868c255839e38b2e477c521270688149d6daba
   languageName: node
   linkType: hard
 
@@ -14325,7 +14336,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"to-snake-case@npm:1.0.0":
+"to-snake-case@npm:1.0.0, to-snake-case@npm:^1.0.0":
   version: 1.0.0
   resolution: "to-snake-case@npm:1.0.0"
   dependencies:
