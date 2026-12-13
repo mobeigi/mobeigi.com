@@ -8,18 +8,17 @@ export const formatSlug = (val: string): string =>
 
 export const formatSlugHook =
   (fallback: string): FieldHook =>
-  ({ data, operation, value }) => {
+  ({ data, operation, req, value }) => {
     if (typeof value === 'string') {
       return formatSlug(value);
     }
 
-    if (operation === 'create' || !data?.slug) {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-      const fallbackData = data?.[fallback] || data?.[fallback];
-
-      if (fallbackData && typeof fallbackData === 'string') {
-        return formatSlug(fallbackData);
-      }
+    // Autosave can run before the editor leaves the source field.
+    const autosave = req.query?.autosave;
+    const isAutosave = autosave === true || autosave === 'true';
+    const sourceValue: unknown = data?.[fallback];
+    if (!isAutosave && (operation === 'create' || !data?.slug)) {
+      if (typeof sourceValue === 'string' && sourceValue) return formatSlug(sourceValue);
     }
 
     // eslint-disable-next-line @typescript-eslint/no-unsafe-return
