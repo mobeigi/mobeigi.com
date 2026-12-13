@@ -1,0 +1,36 @@
+name: Build and test app
+description: Install app dependencies, lint, and run tests
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version-file: app/.nvmrc
+
+    - name: Install and enable Corepack
+      shell: bash
+      run: |
+        npm install --global corepack
+        corepack enable
+
+    - name: Install
+      shell: bash
+      working-directory: ./app
+      run: yarn install
+
+    - name: Lint
+      shell: bash
+      working-directory: ./app
+      run: yarn lint
+
+    - name: Test
+      shell: bash
+      working-directory: ./app
+      run: yarn test
+
+    # TODO: How to build without DB
+    # - name: Build
+    #   shell: bash
+    #   working-directory: ./app
+    #   run: yarn build

@@ -1,0 +1,31 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test_main:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - uses: ./.github/actions/build-test-app
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [test_main]
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+    if: ${{ !contains(github.event.head_commit.message || '', '[skip deploy]') }}
+    steps:
+      - name: Deploy App (via webhook)
+        uses: distributhor/workflow-webhook@v3
+        with:
+          webhook_url: ${{ secrets.WEBHOOK_URL }}
+          webhook_secret: ${{ secrets.WEBHOOK_SECRET }}
+          data: '{
+            "DOCKER_COMPOSE_PROJECT_NAME": "${{ vars.DOCKER_COMPOSE_PROJECT_NAME }}",
+            "GIT_REPOSITORY_NAME": "${{ vars.GIT_REPOSITORY_NAME }}"
+          }'
