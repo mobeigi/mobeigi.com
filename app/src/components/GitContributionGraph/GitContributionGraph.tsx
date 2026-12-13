@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { useTheme } from 'next-themes';
 import { ThemeMode } from '@/types/theme';
 import { resolvedThemeToThemeMode } from '@/utils/theme';
@@ -26,6 +26,7 @@ type CalendarMonthLabelFormatter = Exclude<NonNullable<CalendarOption['monthLabe
 
 export const GitContributionGraph = ({ data }: GitContributionGraphProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<ReactEChartsCore>(null);
   const tooltipRef = useRef<HTMLDivElement | null>(null);
   const [tooltipContent, setTooltipContent] = useState<string | null>(null);
@@ -105,9 +106,6 @@ export const GitContributionGraph = ({ data }: GitContributionGraphProps) => {
     },
   };
 
-  /**
-   * We rely on this function to update the tooltip position and content, triggered by the mouseover event.
-   */
   const updateTooltip = useCallback((params: CallbackDataParams) => {
     if (!params.value || !chartRef.current) {
       return;
@@ -147,9 +145,28 @@ export const GitContributionGraph = ({ data }: GitContributionGraphProps) => {
     setIsTooltipOpen(false);
   }, []);
 
+  useEffect(() => {
+    if (!isTooltipOpen) {
+      return;
+    }
+
+    // An outside tap may leave the chart's hover state intact and never fire mouseout.
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) {
+        hideTooltip();
+      }
+    };
+
+    // Capture outside presses before page elements can stop propagation.
+    document.addEventListener('pointerdown', handlePointerDown, { capture: true });
+    return () => document.removeEventListener('pointerdown', handlePointerDown, { capture: true });
+  }, [isTooltipOpen, hideTooltip]);
+
   const onEvents = {
     mouseover: updateTooltip,
     mouseout: hideTooltip,
+    // Reopen the tooltip when a tap hits the cell ECharts still considers hovered.
+    click: updateTooltip,
   };
 
   if (!isLoaded) {
@@ -163,7 +180,7 @@ export const GitContributionGraph = ({ data }: GitContributionGraphProps) => {
   }
 
   return (
-    <GitContributionGraphContainer>
+    <GitContributionGraphContainer ref={containerRef}>
       <ReactEChartsCore
         ref={chartRef}
         echarts={echarts}
