@@ -1,5 +1,6 @@
 'use client';
 
+import { breakpoints } from '@/styles/breakpoints';
 import { IconWrapper } from '@/styles/icon';
 import styled from 'styled-components';
 
@@ -26,6 +27,11 @@ export const DetailContainer = styled.div`
   display: flex;
   align-items: center;
   gap: 1em;
+  container-type: inline-size;
+
+  @media (max-width: ${breakpoints.mobile.maxWidth}px) {
+    gap: clamp(0.375em, calc(10vw - 2em), 1em);
+  }
 `;
 
 export const Detail = styled.span`
