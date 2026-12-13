@@ -15,9 +15,9 @@ import CommentDetailSvg from '@/assets/icons/boxicons/bx-comment-detail.svg';
 import BarChartSvg from '@/assets/icons/boxicons/bx-bar-chart.svg';
 import { ClientFormattedDate } from '@/components/ClientFormattedDate';
 import { formatCompactNumber } from '@/utils/format';
-import Balancer from 'react-wrap-balancer';
 import { StyledSublteLink } from '@/styles/link';
 import { IconAndTextContainer } from '@/styles/icon';
+import { Shrinkwrap } from '@/styles/shrinkwrap';
 
 export const BlogSummary = ({
   blogPostMeta,
@@ -42,10 +42,10 @@ export const BlogSummary = ({
       <IconWrapper>
         <CategorySvg />
       </IconWrapper>
-      {/* TODO: Replace with a native CSS solution when the CSS gods bless us with one (see issue #248).
-          This workaround does not correctly unwrap text when the viewport width increases.
-      */}
-      <Balancer preferNative={false}>{blogPostMeta.post.category.title}</Balancer>
+      {/* Shrinkwrap the category title to keep metadata gaps tight on narrow mobile viewports. */}
+      <Shrinkwrap limit="max(4.5em, 100cqi - 18em, min(9em, 4 * (100cqi - 22.6em)))">
+        {blogPostMeta.post.category.title}
+      </Shrinkwrap>
     </IconAndTextContainer>
   );
 
