@@ -4,6 +4,10 @@ import ThemedPicture from '@/components/ThemedPicture';
 import { Picture } from '@/components/ThemedPicture/types';
 import { getDimensionProps } from '../utils';
 
+// Payload appends a trailing slash to local upload URLs, which breaks Next.js's SVG detection.
+// Remove this helper and its calls after upgrading to a release that fixes https://github.com/payloadcms/payload/issues/19292.
+const normalizeMediaFileUrl = (url: string) => url?.replace(/^(\/api\/media\/file\/[^/?#]+)\/(?=[?#]|$)/, '$1') ?? url;
+
 export const MediaBlockImage = ({ mediaDark, mediaLight, widthOverride, heightOverride }: MediaBlockType) => {
   const mediaDarkData = mediaDark as Media;
 
@@ -14,7 +18,7 @@ export const MediaBlockImage = ({ mediaDark, mediaLight, widthOverride, heightOv
     const lightDimensions = getDimensionProps(mediaLightData, widthOverride, heightOverride);
 
     const darkPicture: Picture = {
-      src: mediaDarkData.url!,
+      src: normalizeMediaFileUrl(mediaDarkData.url!),
       width: darkDimensions.width,
       height: darkDimensions.height,
       alt: mediaDarkData.alt,
@@ -22,7 +26,7 @@ export const MediaBlockImage = ({ mediaDark, mediaLight, widthOverride, heightOv
     };
 
     const lightPicture: Picture = {
-      src: mediaLightData.url!,
+      src: normalizeMediaFileUrl(mediaLightData.url!),
       width: lightDimensions.width,
       height: lightDimensions.height,
       alt: mediaLightData.alt,
@@ -34,7 +38,7 @@ export const MediaBlockImage = ({ mediaDark, mediaLight, widthOverride, heightOv
     return (
       // Dark is our default style
       <Image
-        src={mediaDarkData.url!}
+        src={normalizeMediaFileUrl(mediaDarkData.url!)}
         alt={mediaDarkData.alt}
         width={darkDimensions.width}
         height={darkDimensions.height}
