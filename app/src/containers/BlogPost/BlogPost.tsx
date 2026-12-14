@@ -12,11 +12,13 @@ import { BlogPostProps } from './types';
 import Sidebar from './Sidebar';
 import CommentSection from './CommentSection';
 import { serializeLexical } from '@/payload/lexical/serializeLexical';
+import extractHeadings from '@/utils/react/extractHeadings';
 import { RegisterView } from 'payload-view-counter/client';
 import EngagementSection from './EngagementSection';
 
 export const BlogPost = ({ meta, content, externalDiscussions, comments, isPreview }: BlogPostProps) => {
   const contentBodyReactNode = serializeLexical(content.body);
+  const headings = extractHeadings(contentBodyReactNode);
 
   return (
     <>
@@ -32,7 +34,7 @@ export const BlogPost = ({ meta, content, externalDiscussions, comments, isPrevi
           <BlogPostBodyContainer>
             <BlogPostContents id="blogpost-contents">{contentBodyReactNode}</BlogPostContents>
             <BlogPostSidebarWrapper>
-              <Sidebar body={contentBodyReactNode} />
+              <Sidebar headings={headings} />
             </BlogPostSidebarWrapper>
           </BlogPostBodyContainer>
         </BlogPostArticle>

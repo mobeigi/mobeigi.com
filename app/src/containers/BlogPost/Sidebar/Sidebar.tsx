@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import extractHeadings, { HeadingElement } from '@/utils/react/extractHeadings';
+import type { HeadingElement } from '@/utils/react/extractHeadings';
 import { SidebarContainer, TableOfContentsNav, TableOfContentsHeadings, SectionHeading } from './styled';
 import { SidebarProps } from './types';
 
@@ -43,10 +43,8 @@ const renderHeadings = (headings: HeadingElement[]) => {
   return renderList(headings);
 };
 
-export const Sidebar = ({ body }: SidebarProps) => {
+export const Sidebar = ({ headings }: SidebarProps) => {
   const [headingsInBlogpostContents, setHeadingsInBlogpostContents] = useState<Element[]>([]);
-
-  const headings = extractHeadings(body);
 
   // Show only 1-2 levels deep based on total number of headings
   // TODO: Handle case where even the top level headings are too many over our limit
