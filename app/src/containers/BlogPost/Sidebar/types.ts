@@ -1,5 +1,5 @@
-import { ReactNode } from 'react';
+import type { HeadingElement } from '@/utils/react/extractHeadings';
 
 export interface SidebarProps {
-  body: ReactNode;
+  headings: HeadingElement[];
 }

@@ -1,5 +1,5 @@
 import { extractHeadings } from './extractHeadings';
-import { ReactElement } from 'react';
+import { ReactElement, ReactNode } from 'react';
 
 describe('extractHeadings', () => {
   it('extracts headings from a single heading element', () => {
@@ -249,6 +249,18 @@ describe('extractHeadings', () => {
         children: [],
       },
     ]);
+  });
+
+  it('extracts headings without waiting for unresolved siblings', () => {
+    const pendingLink = new Promise<ReactNode>(() => {});
+    const node = (
+      <>
+        <p>{pendingLink}</p>
+        <h2>Intro</h2>
+      </>
+    );
+
+    expect(extractHeadings(node)).toEqual([{ text: 'Intro', level: 2, children: [] }]);
   });
 
   it('returns an empty array for no headings', () => {
