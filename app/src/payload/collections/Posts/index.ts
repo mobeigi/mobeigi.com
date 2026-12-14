@@ -29,6 +29,7 @@ export const Posts: CollectionConfig = {
   },
   admin: {
     defaultColumns: ['title', 'slug', 'updatedAt', 'viewsLive'],
+    preview: ({ id }) => (typeof id === 'number' ? `/blog/preview/?postId=${id}` : null),
     useAsTitle: 'title',
   },
   timestamps: true,

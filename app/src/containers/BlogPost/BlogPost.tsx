@@ -15,12 +15,12 @@ import { serializeLexical } from '@/payload/lexical/serializeLexical';
 import { RegisterView } from 'payload-view-counter/client';
 import EngagementSection from './EngagementSection';
 
-export const BlogPost = ({ meta, content, externalDiscussions, comments }: BlogPostProps) => {
+export const BlogPost = ({ meta, content, externalDiscussions, comments, isPreview }: BlogPostProps) => {
   const contentBodyReactNode = serializeLexical(content.body);
 
   return (
     <>
-      <RegisterView collection="posts" id={meta.post.id} />
+      {!isPreview && <RegisterView collection="posts" id={meta.post.id} />}
       <BlogPostContainer>
         <BlogPostArticle>
           <BlogSummaryWrapper>
@@ -43,7 +43,12 @@ export const BlogPost = ({ meta, content, externalDiscussions, comments }: BlogP
           </>
         )}
         <hr />
-        <CommentSection comments={comments} postId={meta.post.id} commentsEnabled={meta.post.commentsEnabled} />
+        <CommentSection
+          comments={comments}
+          postId={meta.post.id}
+          commentsEnabled={meta.post.commentsEnabled}
+          readOnly={isPreview}
+        />
       </BlogPostContainer>
     </>
   );
