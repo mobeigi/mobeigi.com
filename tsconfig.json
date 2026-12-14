@@ -1,0 +1,5 @@
+{
+  // Let editor language servers discover the app and Jest projects from the repo root.
+  "files": [],
+  "references": [{ "path": "./app" }, { "path": "./app/tsconfig.test.json" }],
+}

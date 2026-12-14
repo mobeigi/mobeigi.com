@@ -3,6 +3,6 @@
   "compilerOptions": {
     "types": ["node", "jest"],
   },
-  "include": ["**/*.test.ts", "**/*.test.tsx"],
+  "include": ["svgr.d.ts", "**/*.test.ts", "**/*.test.tsx"],
   "exclude": [],
 }
