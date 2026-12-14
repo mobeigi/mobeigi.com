@@ -53,4 +53,5 @@ export type BlogPostData = {
   content: BlogPostContent;
   comments: Comment[];
   externalDiscussions: ExternalDiscussion[];
+  isPreview?: boolean;
 };

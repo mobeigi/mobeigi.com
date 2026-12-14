@@ -156,12 +156,18 @@ const SingleComment = ({ comment, postId, onSuccess, commentsEnabled }: SingleCo
   );
 };
 
-export const CommentSection = ({ comments: initialComments, postId, commentsEnabled }: CommentSectionProps) => {
+export const CommentSection = ({
+  comments: initialComments,
+  postId,
+  commentsEnabled,
+  readOnly,
+}: CommentSectionProps) => {
   const [comments, setComments] = useState<Array<Comment>>(initialComments);
   const scrollToCommentIdRef = useRef<string | null>(null);
 
   const commentCount = countTotalComments(comments);
   const commentersCount = countTotalCommenters(comments);
+  const canComment = commentsEnabled && !readOnly;
 
   const refreshComments = async (): Promise<boolean> => {
     try {
@@ -206,7 +212,7 @@ export const CommentSection = ({ comments: initialComments, postId, commentsEnab
 
   return (
     <CommentContainer>
-      {commentsEnabled && (
+      {canComment && (
         <LeaveCommentArea>
           <h2 id="leave-a-comment">Leave a comment</h2>
           <LeaveComment
@@ -242,7 +248,7 @@ export const CommentSection = ({ comments: initialComments, postId, commentsEnab
                 onSuccess={(comment) => {
                   void onCommentAdded(comment);
                 }}
-                commentsEnabled={commentsEnabled}
+                commentsEnabled={canComment}
               />
             </CommentsContainer>
           </>
