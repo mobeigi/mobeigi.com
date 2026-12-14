@@ -5,15 +5,14 @@ import styled from 'styled-components';
 import { breakpoints } from '@/styles/breakpoints';
 
 export const ImageWrapper = styled.div`
-  position: relative;
   width: 750px;
-  height: auto;
-  aspect-ratio: 3/2;
   max-width: 100%;
-
   margin: 0 auto;
 
   img {
+    display: block;
+    width: 100%;
+    height: auto;
     border-radius: 0.2em;
   }
 `;
