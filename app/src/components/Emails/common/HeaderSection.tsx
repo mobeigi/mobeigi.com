@@ -1,7 +1,7 @@
 import { BASE_URL, SITE_TITLE } from '@/constants/app';
 import { Column, Heading, Hr, Img, Row, Section } from '@react-email/components';
 
-const HEADER_IMAGE_SRC = `${BASE_URL}/images/avatar/ai-mo.png`;
+const HEADER_IMAGE_SRC = `${BASE_URL}/images/avatar/ai-mo.webp`;
 
 export const HeaderSection = () => (
   <Section align="center">

@@ -27,7 +27,7 @@ const isWithinXmasPeriod = () => {
 
 export const HeaderContent = () => {
   const isXmas = isWithinXmasPeriod();
-  const logoSrc = isXmas ? '/images/avatar/ai-mo-xmas.png' : '/images/avatar/ai-mo.png';
+  const logoSrc = isXmas ? '/images/avatar/ai-mo-xmas.webp' : '/images/avatar/ai-mo.webp';
   const logoAlt = isXmas ? 'AI Mo Xmas Logo' : 'AI Mo Logo';
 
   return (
