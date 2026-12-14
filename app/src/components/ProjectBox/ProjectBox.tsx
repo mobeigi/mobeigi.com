@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import {
   Description,
   Details,
@@ -20,6 +19,9 @@ import UnlinkSvg from '@/assets/icons/boxicons/bx-unlink.svg';
 import GithubSvg from '@/assets/icons/boxicons/bxl-github.svg';
 import BookSvg from '@/assets/icons/boxicons/bx-book.svg';
 import { IconWrapper, IconWrapperBubbleNextLink } from '@/styles/icon';
+import { getUrlLabel } from './utils';
+
+const MAX_URL_LABEL_LENGTH = 32;
 
 export const ProjectBox = ({
   imgSrc,
@@ -64,7 +66,13 @@ export const ProjectBox = ({
         <UrlWrapper>
           {url && (
             <UrlContainer>
-              {urlActive ? <Link href={url}>{url}</Link> : <InactiveUrl>{url}</InactiveUrl>}
+              {urlActive ? (
+                <a href={url} title={url}>
+                  {getUrlLabel(url, MAX_URL_LABEL_LENGTH)}
+                </a>
+              ) : (
+                <InactiveUrl title={url}>{getUrlLabel(url, MAX_URL_LABEL_LENGTH)}</InactiveUrl>
+              )}
               <IconWrapper>
                 {urlActive ? (
                   <ExternalSvg data-tooltip-id="global-tooltip" data-tooltip-content="External link" />

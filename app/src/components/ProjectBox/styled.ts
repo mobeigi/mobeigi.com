@@ -77,14 +77,21 @@ export const UrlWrapper = styled.span`
   height: 1em;
 `;
 
+export const InactiveUrl = styled.span`
+  color: var(--theme-status-disabled-base);
+`;
+
 export const UrlContainer = styled.span`
   display: flex;
   align-items: center;
   gap: 0.2em;
-`;
 
-export const InactiveUrl = styled.span`
-  color: var(--theme-status-disabled-base);
+  > a,
+  > ${InactiveUrl} {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 `;
 
 export const Divider = styled.hr`
