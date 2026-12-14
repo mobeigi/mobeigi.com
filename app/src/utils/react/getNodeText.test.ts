@@ -11,9 +11,14 @@ describe('getNodeText', () => {
   });
 
   it('returns null for unsupported node types', () => {
-    const unsupportedNode = () => {}; // Function is unsupported node type
-    // @ts-expect-error We are purposely passing in a node that is not a ReactNode
-    expect(getNodeText(unsupportedNode)).toBeNull();
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const unsupportedNode = () => {};
+      // @ts-expect-error We are purposely passing in a node that is not a ReactNode
+      expect(getNodeText(unsupportedNode)).toBeNull();
+    } finally {
+      warn.mockRestore();
+    }
   });
 
   it('returns null for unsupported object', () => {
@@ -23,11 +28,15 @@ describe('getNodeText', () => {
   });
 
   it('logs a warning for unresolved node types', () => {
-    console.warn = jest.fn();
-    const unsupportedNode = () => {}; // Function is unsupported node type
-    // @ts-expect-error We are purposely passing in a node that is not a ReactNode
-    getNodeText(unsupportedNode);
-    expect(console.warn).toHaveBeenCalledWith('Unresolved `node` of type:', 'function', unsupportedNode);
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const unsupportedNode = () => {};
+      // @ts-expect-error We are purposely passing in a node that is not a ReactNode
+      getNodeText(unsupportedNode);
+      expect(warn).toHaveBeenCalledWith('Unresolved `node` of type:', 'function', unsupportedNode);
+    } finally {
+      warn.mockRestore();
+    }
   });
 
   it('returns the string for a string node', () => {
