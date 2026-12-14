@@ -19,6 +19,11 @@ runs:
       working-directory: ./app
       run: yarn install
 
+    - name: Generate Next.js types
+      shell: bash
+      working-directory: ./app
+      run: yarn next typegen
+
     - name: Lint
       shell: bash
       working-directory: ./app

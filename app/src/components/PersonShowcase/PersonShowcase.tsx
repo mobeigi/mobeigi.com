@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import {
   HeaderRows,
   Headshot,
@@ -13,14 +14,25 @@ import LanguageOutlineSvg from '@/assets/icons/misc/language-outline.svg';
 import { SITE_TITLE, TAGLINE } from '@/constants/app';
 import { PersonShowcaseProps } from './types';
 import { IconAndTextContainer } from '@/styles/icon';
+import headshot from '@public/images/avatar/mo-portrait-headshot.webp';
 
 export const PersonShowcase = ({
   headshotWidth = '9em',
   headshotHeight = '9em',
   headingLevel = 'h2',
+  prioritizeHeadshot = false,
 }: PersonShowcaseProps) => (
   <PersonShowcaseSection>
-    <Headshot $width={headshotWidth} $height={headshotHeight} />
+    <Headshot $width={headshotWidth} $height={headshotHeight}>
+      <Image
+        src={headshot}
+        alt="Portrait of Mo Beigi"
+        fill
+        sizes={headshotWidth}
+        loading="eager"
+        fetchPriority={prioritizeHeadshot ? 'high' : undefined}
+      />
+    </Headshot>
     <HeaderRows>
       <StyledHeading as={headingLevel}>{SITE_TITLE}</StyledHeading>
       <Tagline>{TAGLINE}</Tagline>

@@ -26,7 +26,7 @@ export const HomePage = ({
 }: HomePageProps) => (
   <HomePageSection>
     <header>
-      <PersonShowcase headshotWidth="14em" headshotHeight="14em" headingLevel="h1" />
+      <PersonShowcase headshotWidth="14em" headshotHeight="14em" headingLevel="h1" prioritizeHeadshot />
     </header>
 
     <section>

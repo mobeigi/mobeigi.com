@@ -18,6 +18,7 @@ import JavascriptSvg from '@/assets/icons/boxicons/bxl-javascript.svg';
 import ReactSvg from '@/assets/icons/boxicons/bxl-react.svg';
 import DataSvg from '@/assets/icons/boxicons/bx-data.svg';
 import PersonShowcase from '@/components/PersonShowcase';
+import sydneyPhoto from '@public/images/about/sydney.webp';
 
 const getAgeFromDate = (dateString: string) => {
   const birthDate = new Date(dateString);
@@ -49,7 +50,7 @@ export const AboutPage = () => {
         </IconWrapper>
       </p>
       <ImageWrapper>
-        <Image src="/images/about/sydney.webp" alt="Sydney" fill quality={75} />
+        <Image src={sydneyPhoto} alt="Sydney" sizes="(max-width: 750px) 100vw, 750px" quality={100} />
       </ImageWrapper>
       <p>
         I am a full stack Software Engineer and a{' '}

@@ -22,12 +22,15 @@ interface HeadshotProps {
 }
 
 export const Headshot = styled.div<HeadshotProps>`
-  background-image: url(/images/headshot/headshot.jpg);
+  position: relative;
   width: ${($props) => $props.$width};
   height: ${($props) => $props.$height};
+  overflow: hidden;
   border-radius: 50%;
-  background-position: center;
-  background-size: 85%;
+
+  img {
+    object-fit: cover;
+  }
 `;
 
 export const HeaderRows = styled.div`
