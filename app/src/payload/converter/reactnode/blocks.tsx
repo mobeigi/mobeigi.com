@@ -1,4 +1,3 @@
-import React from 'react';
 import type { SerializedBlockNode } from '@payloadcms/richtext-lexical';
 import type { ReactNodeConverter } from '@/payload/lexical/types';
 import { customBlockRenderers } from '../customBlockRenderers';
