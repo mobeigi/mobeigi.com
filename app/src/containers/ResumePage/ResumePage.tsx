@@ -2,7 +2,7 @@
 
 import { InputError, InputWithError, LabelContainer, LabelDetails } from '@/styles/input';
 import { InputAreaWrapper } from './styled';
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { PrimaryButton } from '@/styles/button';
 import { ButtonLabel, SpinnerOverlay } from '@/styles/spinner';
 import ClipLoader from 'react-spinners/ClipLoader';

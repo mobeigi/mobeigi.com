@@ -1,4 +1,3 @@
-import React from 'react';
 import type { ReactNodeConverter } from '@/payload/lexical/types';
 import { SerializedRelationshipNode } from '@payloadcms/richtext-lexical';
 import { customRelationshipRenderers } from '../customRelationshipRenderers';
