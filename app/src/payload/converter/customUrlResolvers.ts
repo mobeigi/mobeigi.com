@@ -44,6 +44,9 @@ export const customUrlResolvers: Record<
   'payload-kv': () => {
     throw new Error('Function not implemented.');
   },
+  'payload-mcp-api-keys': () => {
+    throw new Error('Function not implemented.');
+  },
   'view-counter-cache': () => {
     throw new Error('Function not implemented.');
   },

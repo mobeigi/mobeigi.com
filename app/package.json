@@ -33,6 +33,7 @@
     "@payloadcms/db-postgres": "3.96.0",
     "@payloadcms/email-nodemailer": "3.96.0",
     "@payloadcms/next": "3.96.0",
+    "@payloadcms/plugin-mcp": "3.96.0",
     "@payloadcms/plugin-nested-docs": "3.96.0",
     "@payloadcms/plugin-redirects": "3.96.0",
     "@payloadcms/plugin-seo": "3.96.0",

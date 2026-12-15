@@ -7,6 +7,7 @@ import { lexicalEditor, HTMLConverterFeature, EXPERIMENTAL_TableFeature } from '
 import { seoPlugin } from '@payloadcms/plugin-seo';
 import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs';
 import { redirectsPlugin } from '@payloadcms/plugin-redirects';
+import { mcpPlugin } from '@payloadcms/plugin-mcp';
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer';
 import { viewCounterPlugin } from 'payload-view-counter';
 
@@ -97,6 +98,22 @@ export default buildConfig({
         hooks: {
           afterChange: [revalidateRedirects],
         },
+      },
+    }),
+    mcpPlugin({
+      collections: {
+        [Users.slug]: { enabled: { find: true } },
+        [Media.slug]: { enabled: true },
+        [Files.slug]: { enabled: true },
+        [PrivateFiles.slug]: { enabled: true },
+        [Posts.slug]: { enabled: true },
+        [Category.slug]: { enabled: true },
+        [Comments.slug]: { enabled: true },
+        [Projects.slug]: { enabled: true },
+        redirects: { enabled: true },
+      },
+      globals: {
+        [Resume.slug]: { enabled: true },
       },
     }),
     viewCounterPlugin({
