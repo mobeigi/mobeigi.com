@@ -301,8 +301,8 @@ export interface Post {
     description?: string | null;
   };
   publishedAt?: string | null;
-  category?: (number | null) | Category;
-  authors?: (number | User)[] | null;
+  category: number | Category;
+  authors: (number | User)[];
   slug?: string | null;
   slugLock?: boolean | null;
   updatedAt: string;

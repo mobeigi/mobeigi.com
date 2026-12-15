@@ -163,6 +163,7 @@ export const Posts: CollectionConfig = {
       },
       hasMany: false,
       relationTo: 'category',
+      required: true,
     },
     {
       name: 'authors',
@@ -172,6 +173,7 @@ export const Posts: CollectionConfig = {
       },
       hasMany: true,
       relationTo: 'users',
+      required: true,
     },
     ...slugField(),
   ],
