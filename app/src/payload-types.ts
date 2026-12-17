@@ -1216,6 +1216,7 @@ export interface CodeBlock {
     | 'fix'
     | 'flix'
     | 'fortran'
+    | 'freedesktop'
     | 'gcode'
     | 'gams'
     | 'gauss'
@@ -1347,6 +1348,11 @@ export interface CodeBlock {
     | 'xquery'
     | 'yaml'
     | 'zephir';
+  showLineNumbers?: boolean | null;
+  /**
+   * Enter line numbers and ranges, separated by commas.
+   */
+  highlightLines?: string | null;
   code: string;
   id?: string | null;
   blockName?: string | null;

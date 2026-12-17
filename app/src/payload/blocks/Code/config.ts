@@ -1,4 +1,5 @@
 import type { Block } from 'payload';
+import { validateHighlightLines } from './lineRanges';
 
 export const Code: Block = {
   slug: 'code',
@@ -10,7 +11,7 @@ export const Code: Block = {
       defaultValue: 'plaintext',
       required: true,
       options: [
-        // Populated from Highlight.js on 04/09/2024
+        // Languages from Highlight.js 11.12.0.
         { label: '(Auto)', value: 'auto' },
         { label: '1C', value: '1c' },
         { label: 'ABNF', value: 'abnf' },
@@ -73,6 +74,7 @@ export const Code: Block = {
         { label: 'FIX', value: 'fix' },
         { label: 'Flix', value: 'flix' },
         { label: 'Fortran', value: 'fortran' },
+        { label: 'FreeDesktop config', value: 'freedesktop' },
         { label: 'G-code', value: 'gcode' },
         { label: 'GAMS', value: 'gams' },
         { label: 'Gauss', value: 'gauss' },
@@ -207,10 +209,37 @@ export const Code: Block = {
       ],
     },
     {
+      name: 'showLineNumbers',
+      type: 'checkbox',
+      label: 'Show line numbers',
+      defaultValue: false,
+    },
+    {
+      name: 'highlightLines',
+      type: 'text',
+      label: 'Highlight lines',
+      hasMany: false,
+      admin: {
+        placeholder: '1,3,5-10,13-14',
+        description: 'Enter line numbers and ranges, separated by commas.',
+      },
+      validate: (value, { siblingData }) => {
+        const code = siblingData && typeof siblingData === 'object' && 'code' in siblingData ? siblingData.code : null;
+        return validateHighlightLines(value, typeof code === 'string' ? code : '');
+      },
+    },
+    {
       name: 'code',
       type: 'code',
       label: false,
       required: true,
+      admin: {
+        editorOptions: {
+          // Work around Chrome sending the first paste to the page body in new Code blocks.
+          // See https://github.com/mobeigi/mobeigi.com/issues/394.
+          editContext: false,
+        },
+      },
     },
   ],
 };

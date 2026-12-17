@@ -3,12 +3,11 @@
   Author: Mo Beigi
   License: See base16-schemes-source
   Maintainer: Mo Beigi
-  Version: 2024.10.18
+  Version: 2026.12.18
 
-  Based on the Highlight.js Base16 template builder.
+  Based on the Highlight.js Base16 template builder (https://github.com/highlightjs/base16-highlightjs).
+
   Powered by CSS variables.
-  
-  https://github.com/highlightjs/base16-highlightjs
 */
 
 pre code.hljs {
@@ -37,7 +36,7 @@ code.hljs {
 .hljs-params,
 .hljs-property {}
 
-/* base03 - Comments, Invisibles, Line Highlighting */
+/* base03 - Comments, Invisibles */
 .hljs-comment {
   color: var(--highlightjs-base03);
 }
@@ -139,4 +138,43 @@ code.hljs {
 .hljs-meta .hljs-keyword,
 .hljs-meta-keyword {
   font-weight: bold;
+}
+
+/* Line numbering and highlighting */
+pre code.hljs.hljs-lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+pre code.hljs.hljs-numbered {
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1em;
+}
+
+.hljs-lines .hljs-line {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.hljs-lines .hljs-line-content {
+  min-block-size: 1lh;
+}
+
+.hljs-lines .hljs-line-highlighted .hljs-line-content {
+  background-color: var(--highlightjs-line-highlight);
+}
+
+.hljs-numbered .hljs-line-number {
+  color: var(--highlightjs-line-number);
+  text-align: end;
+  user-select: none;
+}
+
+.hljs-numbered .hljs-line-highlighted .hljs-line-number {
+  color: var(--highlightjs-base03);
+}
+
+.hljs-numbered .hljs-line-number::before {
+  content: attr(data-line-number);
 }

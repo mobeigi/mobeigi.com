@@ -9,7 +9,7 @@ const HighlightJsStyles = css`
     --highlightjs-base00: #f9f9f9; /* Default Background */
     --highlightjs-base01: #e7eaec; /* Lighter Background */
     --highlightjs-base02: #cceae7; /* Selection Background */
-    --highlightjs-base03: #9f9f9f; /* Comments, Invisibles, Line Highlighting */
+    --highlightjs-base03: #9f9f9f; /* Comments, Invisibles */
     --highlightjs-base04: #8796b0; /* Dark Foreground */
     --highlightjs-base05: #404040; /* Default Foreground */
     --highlightjs-base06: #404040; /* Light Foreground */
@@ -22,6 +22,8 @@ const HighlightJsStyles = css`
     --highlightjs-base0D: #6182b8; /* Functions, Methods */
     --highlightjs-base0E: #7c4dff; /* Keywords, Selectors */
     --highlightjs-base0F: #e53935; /* Deprecated, Embedded Tags */
+    --highlightjs-line-number: #b1b1b1; /* Line numbers */
+    --highlightjs-line-highlight: #e7eaec; /* Highlighted line background */
   }
 
   /* Dark Theme */
@@ -29,7 +31,7 @@ const HighlightJsStyles = css`
     --highlightjs-base00: #232323; /* Default Background */
     --highlightjs-base01: #303030; /* Lighter Background */
     --highlightjs-base02: #353535; /* Selection Background */
-    --highlightjs-base03: #a9a9a9; /* Comments, Invisibles, Line Highlighting */
+    --highlightjs-base03: #a9a9a9; /* Comments, Invisibles */
     --highlightjs-base04: #b2ccd6; /* Dark Foreground */
     --highlightjs-base05: #e3e3e3; /* Default Foreground */
     --highlightjs-base06: #e3e3e3; /* Light Foreground */
@@ -42,6 +44,8 @@ const HighlightJsStyles = css`
     --highlightjs-base0D: #82aaff; /* Functions, Methods */
     --highlightjs-base0E: #c792ea; /* Keywords, Selectors */
     --highlightjs-base0F: #ff5370; /* Deprecated, Embedded Tags */
+    --highlightjs-line-number: #737373; /* Line numbers */
+    --highlightjs-line-highlight: #303030; /* Highlighted line background */
   }
 `;
 
