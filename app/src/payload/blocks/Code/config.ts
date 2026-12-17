@@ -1,4 +1,5 @@
 import type { Block } from 'payload';
+import { validateHighlightLines } from './lineRanges';
 
 export const Code: Block = {
   slug: 'code',
@@ -206,6 +207,26 @@ export const Code: Block = {
         { label: 'YAML', value: 'yaml' },
         { label: 'Zephir', value: 'zephir' },
       ],
+    },
+    {
+      name: 'showLineNumbers',
+      type: 'checkbox',
+      label: 'Show line numbers',
+      defaultValue: false,
+    },
+    {
+      name: 'highlightLines',
+      type: 'text',
+      label: 'Highlight lines',
+      hasMany: false,
+      admin: {
+        placeholder: '1,3,5-10,13-14',
+        description: 'Enter line numbers and ranges, separated by commas.',
+      },
+      validate: (value, { siblingData }) => {
+        const code = siblingData && typeof siblingData === 'object' && 'code' in siblingData ? siblingData.code : null;
+        return validateHighlightLines(value, typeof code === 'string' ? code : '');
+      },
     },
     {
       name: 'code',
