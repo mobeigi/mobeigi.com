@@ -1,9 +1,16 @@
-import { type CodeBlock as CodeBlockType } from '@/payload-types';
 import hljs from 'highlight.js';
+import { CodeBlockControls } from './CodeBlockControls';
 import { getHighlightedLines } from './highlightedLines';
 import { getCodeLineCount, parseLineRanges, type LineRange } from './lineRanges';
+import type { CodeBlockProps } from './types';
 
-export const CodeBlock = ({ language, code, showLineNumbers, highlightLines }: CodeBlockType) => {
+export const CodeBlock = ({
+  language,
+  code,
+  showLineNumbers,
+  highlightLines,
+  hideControls = false,
+}: CodeBlockProps) => {
   // Apply server-side syntax highlighting with Highlight.js
   const highlightResult = language === 'auto' ? hljs.highlightAuto(code) : hljs.highlight(code, { language });
   const lineRangeResult = parseLineRanges(highlightLines);
@@ -11,8 +18,7 @@ export const CodeBlock = ({ language, code, showLineNumbers, highlightLines }: C
   const hljsClassNames = ['hljs', highlightResult.language, 'hljs-lines', lineNumbersEnabled && 'hljs-numbered']
     .filter(Boolean)
     .join(' ');
-
-  return (
+  const renderedCode = (
     <pre>
       <code className={hljsClassNames}>
         <CodeLines
@@ -23,6 +29,19 @@ export const CodeBlock = ({ language, code, showLineNumbers, highlightLines }: C
         />
       </code>
     </pre>
+  );
+
+  if (hideControls) {
+    return renderedCode;
+  }
+
+  const languageId = language === 'auto' ? (highlightResult.language ?? 'plaintext') : language;
+  const languageName = hljs.getLanguage(languageId)?.name ?? languageId;
+
+  return (
+    <CodeBlockControls code={code} language={languageName}>
+      {renderedCode}
+    </CodeBlockControls>
   );
 };
 
