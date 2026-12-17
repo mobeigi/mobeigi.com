@@ -1216,6 +1216,7 @@ export interface CodeBlock {
     | 'fix'
     | 'flix'
     | 'fortran'
+    | 'freedesktop'
     | 'gcode'
     | 'gams'
     | 'gauss'

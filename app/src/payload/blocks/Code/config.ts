@@ -10,7 +10,7 @@ export const Code: Block = {
       defaultValue: 'plaintext',
       required: true,
       options: [
-        // Populated from Highlight.js on 04/09/2024
+        // Languages from Highlight.js 11.12.0.
         { label: '(Auto)', value: 'auto' },
         { label: '1C', value: '1c' },
         { label: 'ABNF', value: 'abnf' },
@@ -73,6 +73,7 @@ export const Code: Block = {
         { label: 'FIX', value: 'fix' },
         { label: 'Flix', value: 'flix' },
         { label: 'Fortran', value: 'fortran' },
+        { label: 'FreeDesktop config', value: 'freedesktop' },
         { label: 'G-code', value: 'gcode' },
         { label: 'GAMS', value: 'gams' },
         { label: 'Gauss', value: 'gauss' },
