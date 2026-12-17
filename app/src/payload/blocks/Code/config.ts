@@ -211,6 +211,13 @@ export const Code: Block = {
       type: 'code',
       label: false,
       required: true,
+      admin: {
+        editorOptions: {
+          // Work around Chrome sending the first paste to the page body in new Code blocks.
+          // See https://github.com/mobeigi/mobeigi.com/issues/394.
+          editContext: false,
+        },
+      },
     },
   ],
 };
