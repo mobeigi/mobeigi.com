@@ -27,8 +27,8 @@ code.hljs {
 
 .hljs::selection,
 .hljs ::selection {
-  background-color: var(--highlightjs-base02);
-  color: var(--highlightjs-base05);
+  /* Use the browser's default selection background color. */
+  background-color: Highlight;
 }
 
 /* purposely do not highlight these things */
