@@ -26,51 +26,51 @@ const GlobalStyle = createGlobalStyle`
     --theme-frame-background: #f6f6f6;
     --theme-frame-accent: #a1a1a1;
     --theme-container-background: #f9f9f9;
-    --theme-container-accent: #a1a1a1;
-    --theme-element-background: #e7eaec;
+    --theme-container-accent: #89837e;
+    --theme-element-background: #e6e6e6;
     --theme-element-accent: #7c7c7c;
 
     /* Text Colors */
     --theme-text-base: #404040;
-    --theme-text-base-highlight: #1a1a1a;
-    --theme-text-subtle: #6a6a6a;
-    --theme-text-subtle-highlight: #424242;
+    --theme-text-base-highlight: #2b2826;
+    --theme-text-subtle: #625d59;
+    --theme-text-subtle-highlight: #2b2826;
     --theme-text-link: #af363c;
-    --theme-text-link-highlight: #fb4d56;
+    --theme-text-link-highlight: #ce2337;
 
     /* Tooltip */
     --theme-tooltip-text: #404040;
-    --theme-tooltip-background: #dadada;
+    --theme-tooltip-background: #f0eeec;
 
     /* Status Colors */
     --theme-status-primary-base: #af363c;
-    --theme-status-primary-highlight: #fb4d56;
+    --theme-status-primary-highlight: #ce2337;
     --theme-status-primary-accent: #80181d;
     --theme-status-primary-complement: #ffffff;
 
-    --theme-status-secondary-base: #424242;
-    --theme-status-secondary-highlight: #727272;
-    --theme-status-secondary-accent: #1e1e1e;
-    --theme-status-secondary-complement: #ffffff;
+    --theme-status-secondary-base: #f0eeec;
+    --theme-status-secondary-highlight: #e5e1de;
+    --theme-status-secondary-accent: #ffffff;
+    --theme-status-secondary-complement: #242424;
 
-    --theme-status-success-base: #4caf50;
-    --theme-status-success-highlight: #60d065;
-    --theme-status-success-accent: #2e7d32;
+    --theme-status-success-base: #39743c;
+    --theme-status-success-highlight: #3e7b42;
+    --theme-status-success-accent: #28542c;
     --theme-status-success-complement: #ffffff;
 
-    --theme-status-warning-base: #fbbf24;
-    --theme-status-warning-highlight: #fcd34d;
-    --theme-status-warning-accent: #d97706;
+    --theme-status-warning-base: #82540d;
+    --theme-status-warning-highlight: #926019;
+    --theme-status-warning-accent: #65400c;
     --theme-status-warning-complement: #ffffff;
 
-    --theme-status-error-base: #cd524e;
-    --theme-status-error-highlight: #de5955;
+    --theme-status-error-base: #ab3b37;
+    --theme-status-error-highlight: #b6403c;
     --theme-status-error-accent: #8c2d2a;
     --theme-status-error-complement: #ffffff;
 
-    --theme-status-disabled-base: #656565;
+    --theme-status-disabled-base: #c4bfbb;
     --theme-status-disabled-highlight: #666666;
-    --theme-status-disabled-accent: #999999;
+    --theme-status-disabled-accent: #625d59;
     --theme-status-disabled-complement: #333333;
 
     /* Engagement Section */
