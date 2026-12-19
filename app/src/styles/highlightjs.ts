@@ -21,7 +21,7 @@ const HighlightJsStyles = css`
     --highlightjs-base0C: #006ba8; /* Support, Escape Characters */
     --highlightjs-base0D: #005ce0; /* Functions, Methods */
     --highlightjs-base0E: #9010cd; /* Keywords, Selectors */
-    --highlightjs-base0F: #cf0633; /* Deprecated, Embedded Tags */
+    --highlightjs-base0F: #c2253a; /* Deprecated, Embedded Tags */
     --highlightjs-line-number: #b1b1b1; /* Line numbers */
     --highlightjs-line-highlight: #e6e6e6; /* Highlighted line background */
   }
@@ -39,11 +39,11 @@ const HighlightJsStyles = css`
     --highlightjs-base08: #f07178; /* Variables, XML Tags */
     --highlightjs-base09: #f78c6c; /* Integers, Constants */
     --highlightjs-base0A: #ffcb6b; /* Classes, Bold Text */
-    --highlightjs-base0B: #c3e88d; /* Strings, Markup Code */
+    --highlightjs-base0B: #6d9d58; /* Strings, Markup Code */
     --highlightjs-base0C: #89ddff; /* Support, Escape Characters */
     --highlightjs-base0D: #82aaff; /* Functions, Methods */
     --highlightjs-base0E: #c792ea; /* Keywords, Selectors */
-    --highlightjs-base0F: #ff5370; /* Deprecated, Embedded Tags */
+    --highlightjs-base0F: #ef5263; /* Deprecated, Embedded Tags */
     --highlightjs-line-number: #737373; /* Line numbers */
     --highlightjs-line-highlight: #303030; /* Highlighted line background */
   }
