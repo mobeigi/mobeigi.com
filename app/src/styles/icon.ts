@@ -4,6 +4,7 @@ import Link from 'next/link';
 import styled from 'styled-components';
 import { StylelessButton } from './button';
 
+// IconWrapper
 export const IconWrapper = styled.span`
   display: inline-flex;
   justify-content: center;
@@ -17,6 +18,7 @@ export const IconWrapper = styled.span`
   }
 `;
 
+// Bubble style
 export const IconWrapperBubble = styled(IconWrapper)`
   display: inline-flex;
   align-items: center;
@@ -46,6 +48,43 @@ export const IconWrapperBubbleLink = styled(IconWrapperBubble).attrs({ as: 'a' }
 
 export const IconWrapperBubbleNextLink = styled(IconWrapperBubble).attrs({ as: Link })``;
 
+// Tile style
+export const IconWrapperTileButton = styled.button`
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  padding: 0;
+  border: 0.07em solid var(--theme-container-accent);
+  border-radius: 0.25em;
+  background: var(--theme-container-background);
+  color: var(--theme-text-base);
+
+  &:hover {
+    background: var(--theme-element-background);
+  }
+
+  &:focus {
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 0.125em solid var(--theme-text-subtle);
+    outline-offset: 0.125em;
+  }
+
+  > svg {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  @media (scripting: none) {
+    display: none;
+  }
+`;
+
+// Other
 export const IconAndTextContainer = styled.span`
   display: flex;
   gap: 0.2em;

@@ -1,12 +1,11 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import CheckSvg from '@/assets/icons/boxicons/bx-check.svg';
-import CopySvg from '@/assets/icons/boxicons/bx-copy.svg';
 import ExpandSvg from '@/assets/icons/boxicons/bx-expand.svg';
 import ShrinkSvg from '@/assets/icons/boxicons/bx-shrink.svg';
-import XSvg from '@/assets/icons/boxicons/bx-x.svg';
-import { CodeBlockActions, CodeBlockFrame, CodeBlockLanguage, CodeBlockViewport, CopyStatusMessage } from './styled';
+import CopyButton from '@/components/CopyButton';
+import { IconWrapperTileButton } from '@/styles/icon';
+import { CodeBlockActions, CodeBlockFrame, CodeBlockLanguage, CodeBlockViewport } from './styled';
 import type { CodeBlockControlsProps } from './types';
 
 export const CodeBlockControls = ({ code, language, children }: CodeBlockControlsProps) => {
@@ -15,7 +14,6 @@ export const CodeBlockControls = ({ code, language, children }: CodeBlockControl
   const viewportId = useId();
   const [expanded, setExpanded] = useState(false);
   const [canExpand, setCanExpand] = useState(false);
-  const [copyFeedback, setCopyFeedback] = useState<{ copied: boolean; message: string }>();
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -31,22 +29,6 @@ export const CodeBlockControls = ({ code, language, children }: CodeBlockControl
     return () => observer.disconnect();
   }, [expanded]);
 
-  useEffect(() => {
-    if (!copyFeedback) return;
-
-    const timeout = window.setTimeout(() => setCopyFeedback(undefined), 1800);
-    return () => window.clearTimeout(timeout);
-  }, [copyFeedback]);
-
-  const copyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopyFeedback({ copied: true, message: 'Copied' });
-    } catch {
-      setCopyFeedback({ copied: false, message: 'Copy failed' });
-    }
-  };
-
   const toggleExpanded = () => {
     setExpanded(!expanded);
     if (expanded) {
@@ -56,10 +38,6 @@ export const CodeBlockControls = ({ code, language, children }: CodeBlockControl
 
   const expandLabel = expanded ? 'Collapse code' : 'Show full code';
   const ExpandIcon = expanded ? ShrinkSvg : ExpandSvg;
-  let CopyIcon = CopySvg;
-  if (copyFeedback) {
-    CopyIcon = copyFeedback.copied ? CheckSvg : XSvg;
-  }
 
   return (
     <CodeBlockFrame ref={frameRef}>
@@ -74,7 +52,7 @@ export const CodeBlockControls = ({ code, language, children }: CodeBlockControl
       <CodeBlockActions>
         <CodeBlockLanguage data-language={language} aria-hidden="true" />
         {canExpand && (
-          <button
+          <IconWrapperTileButton
             type="button"
             data-tooltip-id="global-tooltip"
             data-tooltip-content={expandLabel}
@@ -84,18 +62,9 @@ export const CodeBlockControls = ({ code, language, children }: CodeBlockControl
             onClick={toggleExpanded}
           >
             <ExpandIcon aria-hidden="true" />
-          </button>
+          </IconWrapperTileButton>
         )}
-        <button
-          type="button"
-          data-tooltip-id="global-tooltip"
-          data-tooltip-content={copyFeedback?.message ?? 'Copy code'}
-          aria-label="Copy code"
-          onClick={() => void copyCode()}
-        >
-          <CopyIcon aria-hidden="true" />
-        </button>
-        <CopyStatusMessage role="status">{copyFeedback?.message}</CopyStatusMessage>
+        <CopyButton value={code} label="Copy code" />
       </CodeBlockActions>
     </CodeBlockFrame>
   );
