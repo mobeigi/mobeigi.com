@@ -231,6 +231,15 @@ export interface Media {
 export interface File {
   id: number;
   title?: string | null;
+  /**
+   * Risk assessment of the file’s safety.
+   */
+  risk: 'unknown' | 'safe' | 'potentially-unwanted' | 'malicious';
+  /**
+   * Password to open the file, shown in plaintext on the download card.
+   */
+  filePassword?: string | null;
+  sha256?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -811,6 +820,9 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface FilesSelect<T extends boolean = true> {
   title?: T;
+  risk?: T;
+  filePassword?: T;
+  sha256?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

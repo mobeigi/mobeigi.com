@@ -5,8 +5,8 @@ import styled from 'styled-components';
 export const CodeBlockFrame = styled.div`
   position: relative;
   margin-block: 1em;
-  padding-block-end: 2rem;
-  border: 0.1em solid color-mix(in srgb, var(--theme-code-accent) 15%, transparent);
+  padding-block-end: 2em;
+  border: 0.1em solid color-mix(in srgb, var(--theme-element-accent) 15%, transparent);
   border-radius: 0.4em;
   background: var(--highlightjs-base00);
   scroll-margin-block-start: var(--header-height, 0px);
@@ -19,7 +19,7 @@ export const CodeBlockFrame = styled.div`
 
 export const CodeBlockViewport = styled.div`
   &[data-expanded='false'] {
-    max-block-size: min(26rem, 50vh);
+    max-block-size: min(26em, 50vh);
     overflow: clip;
   }
 
@@ -32,7 +32,7 @@ export const CodeBlockViewport = styled.div`
   }
 
   & > pre > code {
-    padding-block-end: 0.35rem;
+    padding-block-end: 0.35em;
     border: 0;
     background: transparent;
   }
@@ -52,43 +52,12 @@ export const CodeBlockViewport = styled.div`
 
 export const CodeBlockActions = styled.div`
   position: absolute;
-  inset-block-end: 0.3rem;
-  inset-inline: 1em 0.5rem;
+  inset-block-end: 0.3em;
+  inset-inline: 1em 0.5em;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.25em;
   overflow-anchor: none;
-
-  & > button {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    inline-size: 1.6rem;
-    block-size: 1.6rem;
-    padding: 0;
-    border: 1px solid color-mix(in srgb, var(--theme-code-accent) 30%, transparent);
-    border-radius: 0.25rem;
-    background: var(--highlightjs-base00);
-    color: var(--highlightjs-base05);
-
-    &:hover {
-      background: var(--highlightjs-base01);
-    }
-
-    &:focus {
-      box-shadow: none;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--theme-text-subtle);
-      outline-offset: 2px;
-    }
-  }
-
-  & > button > svg {
-    inline-size: 1rem;
-    block-size: 1rem;
-  }
 
   /* Hide the controls when JavaScript is disabled and the buttons cannot work. */
   @media (scripting: none) {
@@ -101,7 +70,7 @@ export const CodeBlockLanguage = styled.span`
   min-inline-size: 0;
   overflow: hidden;
   color: var(--theme-text-subtle);
-  font-size: 0.75rem;
+  font-size: 0.75em;
   line-height: 1;
   text-overflow: ellipsis;
   user-select: none;
@@ -110,14 +79,4 @@ export const CodeBlockLanguage = styled.span`
   &::before {
     content: attr(data-language);
   }
-`;
-
-export const CopyStatusMessage = styled.span`
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  user-select: none;
-  white-space: nowrap;
 `;

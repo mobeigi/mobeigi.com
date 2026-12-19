@@ -23,6 +23,6 @@ import { type MediaBlock as MediaBlockType } from '@/payload-types';
 export const customInlineBlockRenderers: Record<string, (node: SerializedInlineBlockNode) => ReactNode> = {
   [Code.slug]: (node) => <CodeBlock {...(node.fields as CodeBlockType)} hideControls />,
   [Embed.slug]: (node) => <EmbedBlock {...(node.fields as EmbedBlockType)} />,
-  [File.slug]: (node) => <FileBlock {...(node.fields as FileBlockType)} />,
+  [File.slug]: (node) => <FileBlock {...(node.fields as FileBlockType)} inline />,
   [MediaBlockConfig.slug]: (node) => <MediaBlock {...(node.fields as MediaBlockType)} />,
 };
