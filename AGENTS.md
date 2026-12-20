@@ -2,8 +2,14 @@
 
 ## Local development
 
+- Use a 375 × 667 CSS px viewport as the mobile compatibility baseline.
 - For changes that could affect mobile behavior, suggest testing on a real phone on the same local network. From `app/`, run `yarn dev -H <LAN_IP>` with the machine's Wi-Fi or Ethernet IP. Share the `Network` URL and ask the user to verify the changed behavior and hot reload.
 - Use `mobeigi-com-mcp` only when the user explicitly asks to use it for production or grants permission for production use. If the user asks to use it for local development, explain that it connects to production and use local tooling instead.
+
+## Component styling
+
+- Use styled-components for component styles. Share component-local values through constants or styled-component props instead of defining new CSS custom properties.
+- Add CSS custom properties only to the existing `--theme-*` and `--highlightjs-*` collections when working on themes or syntax highlighting.
 
 ## Unit tests
 

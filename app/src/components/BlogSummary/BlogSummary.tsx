@@ -11,7 +11,7 @@ import { BlogSummaryProps } from './types';
 import Link from 'next/link';
 import CalendarSvg from '@/assets/icons/boxicons/bx-calendar.svg';
 import CategorySvg from '@/assets/icons/boxicons/bx-category.svg';
-import CommentDetailSvg from '@/assets/icons/boxicons/bx-comment-detail.svg';
+import MessageCircleDetailSvg from '@/assets/icons/boxicons/bx-message-circle-detail.svg';
 import BarChartSvg from '@/assets/icons/boxicons/bx-bar-chart.svg';
 import { ClientFormattedDate } from '@/components/ClientFormattedDate';
 import { formatCompactNumber } from '@/utils/format';
@@ -52,7 +52,7 @@ export const BlogSummary = ({
   const commentCountElement = (
     <IconAndTextContainer>
       <IconWrapper>
-        <CommentDetailSvg />
+        <MessageCircleDetailSvg />
       </IconWrapper>
       <span>{compactCommentCount}</span>
     </IconAndTextContainer>

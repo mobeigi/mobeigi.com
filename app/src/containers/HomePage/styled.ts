@@ -29,7 +29,8 @@ export const GitContributionGraphWrapper = styled.div`
   width: 1068px;
 
   @media (max-width: ${breakpoints.mobile.maxWidth}px) {
-    width: 400px;
+    width: 100%;
+    max-width: 400px;
     justify-self: center;
   }
 `;

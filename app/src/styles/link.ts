@@ -1,9 +1,9 @@
 'use client';
 
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 import Link from 'next/link';
 
-export const StyledBaseLink = styled(Link)`
+export const baseLinkStyles = css`
   color: var(--theme-text-base);
   &:hover {
     color: var(--theme-text-base-highlight);
@@ -14,7 +14,11 @@ export const StyledBaseLink = styled(Link)`
   }
 `;
 
-export const StyledSublteLink = styled(Link)`
+export const StyledBaseLink = styled(Link)`
+  ${baseLinkStyles}
+`;
+
+export const subtleLinkStyles = css`
   color: var(--theme-text-subtle);
   &:hover {
     color: var(--theme-text-subtle-highlight);
@@ -25,7 +29,11 @@ export const StyledSublteLink = styled(Link)`
   }
 `;
 
-export const StyledLink = styled(Link)`
+export const StyledSublteLink = styled(Link)`
+  ${subtleLinkStyles}
+`;
+
+export const linkStyles = css`
   color: var(--theme-text-link);
   &:hover {
     color: var(--theme-text-link-highlight);
@@ -34,4 +42,8 @@ export const StyledLink = styled(Link)`
       fill: var(--theme-text-link-highlight);
     }
   }
+`;
+
+export const StyledLink = styled(Link)`
+  ${linkStyles}
 `;
