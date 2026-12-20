@@ -1,4 +1,2 @@
-/**
- * Keep in sync with: --display-picture-size
- */
-export const DISPLAY_PICTURE_SIZE = 55;
+// Keep the source size at least 2× the largest --display-picture-size for high-density displays.
+export const GRAVATAR_AVATAR_SIZE = 96;

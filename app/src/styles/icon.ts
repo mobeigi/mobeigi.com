@@ -18,6 +18,16 @@ export const IconWrapper = styled.span`
   }
 `;
 
+export const IconWrapperButton = styled(IconWrapper).attrs({ as: StylelessButton, type: 'button' })`
+  color: inherit;
+  font: inherit;
+
+  &:focus-visible {
+    outline: 0.125em solid currentColor;
+    outline-offset: 0.125em;
+  }
+`;
+
 // Bubble style
 export const IconWrapperBubble = styled(IconWrapper)`
   display: inline-flex;
