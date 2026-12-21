@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload';
 
 import { FixedToolbarFeature, InlineToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical';
-import path from 'path';
+import path from 'node:path';
 
 import { anyone } from '@payload/access/anyone';
 import { authenticated } from '@payload/access/authenticated';
