@@ -32,7 +32,7 @@ export const Media: CollectionConfig = {
   ],
   upload: {
     mimeTypes: ['image/*', 'video/*', 'audio/*'],
-    // Use webp as preferred format for all media
+    // Use WebP as preferred format for supported media.
     formatOptions: {
       format: 'webp',
       options: {

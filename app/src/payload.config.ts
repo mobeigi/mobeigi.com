@@ -1,7 +1,8 @@
 import { buildConfig } from 'payload';
 import { fileURLToPath } from 'url';
 import path from 'path';
-import sharp from 'sharp';
+// import sharp from 'sharp';
+import { sharpWithSmallestSizeSelection } from '@payload/sharpWithSmallestSizeSelection';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { lexicalEditor, HTMLConverterFeature, EXPERIMENTAL_TableFeature } from '@payloadcms/richtext-lexical';
 import { seoPlugin } from '@payloadcms/plugin-seo';
@@ -71,7 +72,9 @@ export default buildConfig({
   }),
   globals: [Resume],
   secret: requireEnvVar(process.env.PAYLOAD_SECRET, 'PAYLOAD_SECRET'),
-  sharp,
+  // Restore when Payload can keep the smaller same-format upload: https://github.com/mobeigi/mobeigi.com/issues/270
+  // sharp: sharp,
+  sharp: sharpWithSmallestSizeSelection,
   telemetry: false,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
