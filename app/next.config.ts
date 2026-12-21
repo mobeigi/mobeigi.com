@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 import { withPayload } from '@payloadcms/next/withPayload';
 import svgrConfig from './svgr.config.mjs';
-import { execSync } from 'child_process';
+import { execSync } from 'node:child_process';
 
 const commitHash = execSync('git rev-parse --short HEAD', {
   encoding: 'utf8',

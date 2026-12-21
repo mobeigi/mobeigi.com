@@ -33,7 +33,7 @@ import WalrusSvg from '@/assets/icons/animals/Walrus.svg?url';
 import WolfSvg from '@/assets/icons/animals/Wolf.svg?url';
 import ZebraSvg from '@/assets/icons/animals/Zebra.svg?url';
 
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 
 const animalSvgUrlList = [
   BearSvg,

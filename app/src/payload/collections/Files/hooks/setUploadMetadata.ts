@@ -1,6 +1,6 @@
-import { createHash } from 'crypto';
-import { createReadStream } from 'fs';
-import path from 'path';
+import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
+import path from 'node:path';
 import type { CollectionBeforeValidateHook } from 'payload';
 import type { File } from '@/payload-types';
 

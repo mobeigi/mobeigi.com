@@ -1,4 +1,4 @@
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import { GetGravatarAvatarUrlProps } from './types';
 import { GRAVATAR_BASE_URL } from './constants';
 import { cacheLife, cacheTag } from 'next/cache';

@@ -1,4 +1,4 @@
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import { CreateHmac256Props, CreatePayloadHmac256Props } from './types';
 import { requireEnvVar } from '@/utils/env';
 

@@ -1,6 +1,6 @@
 import { Comment } from '@/types/blog';
 import { Comment as PayloadComment } from '@/payload-types';
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import { GRAVATAR_AVATAR_SIZE } from '../constants';
 import { requireEnvVar } from '@/utils/env';
 import { getCachedGravatarAvatarUrl } from '@/utils/gravatar';

@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload';
 
-import path from 'path';
+import path from 'node:path';
 
 import { authenticated } from '@payload/access/authenticated';
 

@@ -1,6 +1,6 @@
 import { buildConfig } from 'payload';
-import { fileURLToPath } from 'url';
-import path from 'path';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 // import sharp from 'sharp';
 import { sharpWithSmallestSizeSelection } from '@payload/sharpWithSmallestSizeSelection';
 import { postgresAdapter } from '@payloadcms/db-postgres';
