@@ -385,6 +385,7 @@ const GlobalStyle = createGlobalStyle`
 
   // Inline code
   code:not(pre > code) {
+    white-space: pre-wrap;
     background-color: var(--theme-element-background);
     padding: 0 0.2em;
     border-radius: 0.2em;
