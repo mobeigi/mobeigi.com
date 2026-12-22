@@ -11,7 +11,7 @@ export const Code: Block = {
       defaultValue: 'plaintext',
       required: true,
       options: [
-        // Languages from Highlight.js 11.12.0.
+        // Languages from Highlight.js 11.13.0
         { label: '(Auto)', value: 'auto' },
         { label: '1C', value: '1c' },
         { label: 'ABNF', value: 'abnf' },
@@ -46,7 +46,6 @@ export const Code: Block = {
         { label: 'Clojure REPL', value: 'clojure-repl' },
         { label: 'CMake', value: 'cmake' },
         { label: 'CoffeeScript', value: 'coffeescript' },
-        { label: 'Coq', value: 'coq' },
         { label: 'COS', value: 'cos' },
         { label: 'Crmsh', value: 'crmsh' },
         { label: 'Crystal', value: 'crystal' },
@@ -136,6 +135,7 @@ export const Code: Block = {
         { label: 'NSIS', value: 'nsis' },
         { label: 'Objective-C', value: 'objectivec' },
         { label: 'OCaml', value: 'ocaml' },
+        { label: 'Odin', value: 'odin' },
         { label: 'OpenSCAD', value: 'openscad' },
         { label: 'Oxygene', value: 'oxygene' },
         { label: 'Parser3', value: 'parser3' },
@@ -162,6 +162,7 @@ export const Code: Block = {
         { label: 'ReasonML', value: 'reasonml' },
         { label: 'RIB', value: 'rib' },
         { label: 'Roboconf', value: 'roboconf' },
+        { label: 'Rocq (Coq)', value: 'coq' },
         { label: 'RouterOS', value: 'routeros' },
         { label: 'RSL', value: 'rsl' },
         { label: 'Ruby', value: 'ruby' },
