@@ -11,8 +11,11 @@ export const CodeBlock = ({
   highlightLines,
   hideControls = false,
 }: CodeBlockProps) => {
+  // Normalize before highlighting so token spans can't split a CRLF pair.
+  const codeForHighlighting = code.replace(/\r\n?/g, '\n');
   // Apply server-side syntax highlighting with Highlight.js
-  const highlightResult = language === 'auto' ? hljs.highlightAuto(code) : hljs.highlight(code, { language });
+  const highlightResult =
+    language === 'auto' ? hljs.highlightAuto(codeForHighlighting) : hljs.highlight(codeForHighlighting, { language });
   const lineRangeResult = parseLineRanges(highlightLines);
   const lineNumbersEnabled = showLineNumbers ?? false;
   const hljsClassNames = ['hljs', highlightResult.language, 'hljs-lines', lineNumbersEnabled && 'hljs-numbered']
