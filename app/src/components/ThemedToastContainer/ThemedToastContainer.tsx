@@ -10,5 +10,5 @@ export const ThemedToastContainer = () => {
   const resolvedThemeMode = resolvedThemeToThemeMode(resolvedTheme);
 
   const toastTheme: ToastThemeType = resolvedThemeMode === ThemeMode.Dark ? 'dark' : 'light';
-  return <ToastContainer position="bottom-left" theme={toastTheme} />;
+  return <ToastContainer position="bottom-right" theme={toastTheme} />;
 };

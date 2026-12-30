@@ -189,32 +189,32 @@ const GlobalStyle = createGlobalStyle`
   /* Headings */
   h1 {
     font-size: 2.25em;
-    margin: 0.67em 0;
+    margin: 0.67em 0 0.5em;
   }
 
   h2 {
     font-size: 2em;
-    margin: 0.83em 0;
+    margin: 0.69em 0 0.5em;
   }
 
   h3 {
     font-size: 1.75em;
-    margin: 1em 0;
+    margin: 0.71em 0 0.5em;
   }
 
   h4 {
     font-size: 1.5em;
-    margin: 1.33em 0;
+    margin: 0.75em 0 0.5em;
   }
 
   h5 {
     font-size: 1.25em;
-    margin: 1.67em 0;
+    margin: 0.8em 0 0.5em;
   }
 
   h6 {
     font-size: 1em;
-    margin: 2.33em 0;
+    margin: 0.875em 0 0.5em;
   }
 
   h1, h2, h3, h4, h5, h6 {
