@@ -114,13 +114,17 @@ export const BlogPostContents = styled.section`
   }
 `;
 
+const sidebarViewportGap = '1em';
 export const BlogPostSidebarWrapper = styled.aside`
-  display: block;
+  display: flex;
+  flex-direction: column;
   position: sticky;
-  flex-grow: 1;
-  align-self: flex-start; /* Sidebar aligns at the start and allows natural height */
-  top: calc(var(--header-height) + 1em); /* Show underneath header with slight offset when element becomes sticky */
-  min-width: 225px;
+  /* Keep the sidebar width stable when a TOC branch expands. */
+  flex: 1 0 225px;
+  min-width: 0;
+  align-self: flex-start;
+  top: calc(var(--header-height) + ${sidebarViewportGap});
+  max-block-size: calc(100dvh - var(--header-height) - 2 * ${sidebarViewportGap});
 
   @media (max-width: ${breakpoints.tablet.maxWidth}px) {
     /* Hide the sidebar */

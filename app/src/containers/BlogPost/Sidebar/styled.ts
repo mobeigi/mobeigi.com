@@ -2,10 +2,13 @@
 
 import styled from 'styled-components';
 
-export const SidebarContainer = styled.div`
+export const tocFade = { sizePx: 72, maxViewportFraction: 0.25 };
+const tocFadeSize = `min(${tocFade.sizePx}px, ${tocFade.maxViewportFraction * 100}%)`;
+
+export const SidebarContainer = styled.section`
   display: flex;
   flex-direction: column;
-  gap: 2em;
+  min-block-size: 0;
 
   padding-left: 1em;
   padding-right: 1em;
@@ -22,37 +25,75 @@ export const SectionHeading = styled.h2`
   margin-bottom: 1em;
 `;
 
-export const TableOfContentsNav = styled.nav``;
+export const TableOfContentsNav = styled.nav`
+  overflow-y: auto;
+  scrollbar-width: none;
+  overflow-wrap: anywhere;
 
-export const TableOfContentsHeadings = styled.span`
-  ol,
-  ol * ol {
-    list-style-type: none !important;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &[data-overflow-top='true'] {
+    mask-image: linear-gradient(to bottom, transparent, #000 ${tocFadeSize});
+  }
+
+  &[data-overflow-bottom='true'] {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - ${tocFadeSize}), transparent);
+  }
+
+  &[data-overflow-top='true'][data-overflow-bottom='true'] {
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 ${tocFadeSize},
+      #000 calc(100% - ${tocFadeSize}),
+      transparent
+    );
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol[data-expanded='false']:not(:has(:focus-visible)) {
+    display: none;
   }
 
   li {
-    padding: 1em 0 0 0;
+    padding: 0;
   }
 
-  /* Remove margin / padding from first element */
-  > ol:first-of-type {
-    margin: 0;
+  > ol > li {
+    border-inline-start: 0.22em solid transparent;
+    padding-inline-start: 0.65em;
+  }
 
-    > li:first-of-type {
-      padding: 0;
-    }
+  > ol > li[data-active='true'] {
+    border-inline-start-color: var(--theme-text-link);
+  }
+
+  ol ol {
+    margin-block-start: 0.5em;
+    padding-inline-start: 1em;
+    gap: 0.5em;
   }
 
   li a {
     color: var(--theme-text-subtle);
-    transition: all 50ms ease-in-out;
+    transition: color 50ms ease-in-out;
   }
 
   li a:hover {
     color: var(--theme-text-subtle-highlight);
   }
 
-  li.active > a {
+  li[data-active='true'] > a {
     color: var(--theme-text-link);
   }
 `;
