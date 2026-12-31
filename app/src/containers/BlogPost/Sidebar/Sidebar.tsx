@@ -1,161 +1,227 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { HeadingElement } from '@/utils/react/extractHeadings';
-import { SidebarContainer, TableOfContentsNav, TableOfContentsHeadings, SectionHeading } from './styled';
+import { SidebarContainer, TableOfContentsNav, SectionHeading, tocFade } from './styled';
 import { SidebarProps } from './types';
 
-const MAX_TOTAL_NUMBER_OF_HEADINGS = 8;
+const MAX_VISIBLE_DEPTH = 2;
+const HEADING_ACTIVATION_BUFFER_PX = 8;
+const SCROLL_EDGE_TOLERANCE_PX = 1;
 
-const countTotalHeadings = (headings: HeadingElement[]): number =>
-  headings.reduce((total, heading) => total + 1 + countTotalHeadings(heading.children), 0);
-
-/**
- * Filter headings by depth.
- * This will filter headings based on how deeply nested they are (not neccessarily by their heading level).
- */
-const filterHeadingsByDepth = (headings: HeadingElement[], maxDepth: number, currentDepth = 1): HeadingElement[] => {
-  if (currentDepth > maxDepth || !headings.length) {
-    return [];
-  }
-
-  return headings.map((heading) => ({
-    ...heading,
-    children: heading.children.length ? filterHeadingsByDepth(heading.children, maxDepth, currentDepth + 1) : [],
-  }));
+type FragmentJump = {
+  target: HTMLElement;
+  landedAt?: number;
 };
 
-const renderHeadings = (headings: HeadingElement[]) => {
-  // Recursive function to render headings and their children
-  const renderList = (items: HeadingElement[]) => {
-    return (
-      <ol>
-        {items.map((item, index) => (
-          <li key={index}>
-            <a href={`#${item.text}`}>{item.text}</a>
-            {item.children.length > 0 && renderList(item.children)}
-          </li>
-        ))}
-      </ol>
-    );
+const indexVisiblePaths = (headings: HeadingElement[]) => {
+  const paths = new Map<string, HeadingElement[]>();
+
+  const visit = (heading: HeadingElement, path: HeadingElement[]) => {
+    const visiblePath = path.length < MAX_VISIBLE_DEPTH ? [...path, heading] : path;
+    // Fragments resolve to the first element when a post has repeated heading IDs.
+    if (!paths.has(heading.text)) paths.set(heading.text, visiblePath);
+    heading.children.forEach((child) => visit(child, visiblePath));
   };
 
-  return renderList(headings);
+  headings.forEach((heading) => visit(heading, []));
+  return paths;
+};
+
+const getFragmentId = () => {
+  const fragment = window.location.hash.slice(1);
+  try {
+    return decodeURIComponent(fragment);
+  } catch {
+    return fragment;
+  }
 };
 
 export const Sidebar = ({ headings }: SidebarProps) => {
-  const [headingsInBlogpostContents, setHeadingsInBlogpostContents] = useState<Element[]>([]);
-
-  // Show only 1-2 levels deep based on total number of headings
-  // TODO: Handle case where even the top level headings are too many over our limit
-  let filteredHeadings = filterHeadingsByDepth(headings, 2);
-  const h1h2Count = countTotalHeadings(filteredHeadings);
-  if (h1h2Count >= MAX_TOTAL_NUMBER_OF_HEADINGS) {
-    filteredHeadings = filterHeadingsByDepth(headings, 1);
-  }
+  const navRef = useRef<HTMLElement>(null);
+  const [activeHeadingId, setActiveHeadingId] = useState<string | null>(null);
+  const [overflow, setOverflow] = useState({ top: false, bottom: false });
+  const visiblePaths = useMemo(() => indexVisiblePaths(headings), [headings]);
+  const activePath = activeHeadingId ? visiblePaths.get(activeHeadingId) : undefined;
+  const currentHeading = activePath?.at(-1);
+  const hasHeadings = headings.length > 0;
 
   useEffect(() => {
-    const handleDOMLoaded = () => {
-      // This element is rendered elsewhere so we only try accessing it post DOM load
-      const blogpostContents = document.getElementById('blogpost-contents');
-      if (blogpostContents) {
-        const headings = Array.from(
-          blogpostContents.querySelectorAll('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]'),
-        );
-        setHeadingsInBlogpostContents(headings);
-      }
-    };
+    const contents = document.getElementById('blogpost-contents');
+    if (!contents) return;
 
-    // Check if DOM is fully loaded
-    if (document.readyState === 'complete') {
-      handleDOMLoaded();
-    } else {
-      window.addEventListener('load', handleDOMLoaded);
-    }
+    const articleHeadings = Array.from(
+      contents.querySelectorAll<HTMLElement>('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]'),
+    ).filter((heading) => visiblePaths.has(heading.id));
+    const firstHeading = articleHeadings[0];
+    const lastHeading = articleHeadings.at(-1);
+    if (!firstHeading || !lastHeading) return;
 
-    return () => {
-      window.removeEventListener('load', handleDOMLoaded);
-    };
-  }, []);
+    const nav = navRef.current;
+    let fragmentJump: FragmentJump | null = null;
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!headingsInBlogpostContents.length) {
-        return;
-      }
+    const syncToScroll = () => {
+      const scrollMargin = parseFloat(getComputedStyle(firstHeading).scrollMarginTop) || 0;
+      const activationLine = scrollMargin + HEADING_ACTIVATION_BUFFER_PX;
+      const scrollingElement = document.scrollingElement;
+      const scrollY = window.scrollY;
+      const maxScroll = scrollingElement
+        ? Math.max(0, scrollingElement.scrollHeight - scrollingElement.clientHeight)
+        : Infinity;
 
-      const tocNav = document.getElementById('blogpost-table-of-contents-nav');
-      if (!tocNav) {
-        console.warn('Required element missing: tocNav.');
-        return;
-      }
+      if (fragmentJump) {
+        const targetTop = fragmentJump.target.getBoundingClientRect().top;
+        const landingPosition = Math.max(0, Math.min(scrollY + targetTop - scrollMargin, maxScroll));
+        const atDestination = Math.abs(scrollY - landingPosition) <= SCROLL_EDGE_TOLERANCE_PX;
+        const { landedAt } = fragmentJump;
+        const scrolledAway = landedAt !== undefined && Math.abs(scrollY - landedAt) > SCROLL_EDGE_TOLERANCE_PX;
 
-      const rootStyles = getComputedStyle(document.documentElement);
-      const headerHeightPropertyValue = rootStyles.getPropertyValue('--header-height');
-      const scrollMarginExtraPropertyValue = rootStyles.getPropertyValue('--scroll-margin-extra');
-
-      if (!headerHeightPropertyValue || !scrollMarginExtraPropertyValue) {
-        console.warn('Failed to resolve CSS variables: --header-height or --scroll-margin-extra.');
-        return;
-      }
-      const headerHeight = parseFloat(headerHeightPropertyValue);
-      const scrollMarginExtra = parseFloat(scrollMarginExtraPropertyValue);
-      const fontSize = parseFloat(rootStyles.fontSize);
-
-      if (isNaN(headerHeight) || isNaN(scrollMarginExtra) || isNaN(fontSize)) {
-        console.warn('CSS values for header height, scroll margin, or font size are invalid (NaN).');
-        return;
-      }
-
-      const headerHeightInPx = headerHeight * fontSize;
-      const scrollMarginExtraInPx = scrollMarginExtra * fontSize;
-      const bufferPx = 8;
-      const scrollPosition = window.scrollY + headerHeightInPx + scrollMarginExtraInPx + bufferPx;
-
-      let currentHeadingId = null;
-      for (const heading of headingsInBlogpostContents) {
-        const headingTop = heading.getBoundingClientRect().top + window.scrollY;
-
-        if (headingTop <= scrollPosition) {
-          const headingId = heading.getAttribute('id');
-          const navLink = tocNav.querySelector(`li a[href="#${headingId}"]`);
-
-          if (navLink) {
-            currentHeadingId = headingId;
-          }
-        } else {
-          break;
+        if (atDestination && !scrolledAway) {
+          // Keep the jump target active even if the article-end fallback would select another heading.
+          fragmentJump.landedAt ??= scrollY;
+          setActiveHeadingId(fragmentJump.target.id);
+          return;
         }
+
+        if (landedAt !== undefined) fragmentJump = null;
       }
 
-      tocNav.querySelectorAll('li').forEach((li) => li.classList.remove('active'));
+      let currentId = null;
 
-      if (currentHeadingId) {
-        const navLink = tocNav.querySelector(`li a[href="#${currentHeadingId}"]`)?.parentElement;
-        navLink?.classList.add('active');
+      for (const heading of articleHeadings) {
+        if (heading.getBoundingClientRect().top > activationLine) break;
+        currentId = heading.id;
       }
+
+      // The article can end well before the page does (for example, above comments).
+      const atPageBottom = scrollY > 0 && maxScroll - scrollY <= SCROLL_EDGE_TOLERANCE_PX;
+      const atArticleEnd = currentId !== null && contents.getBoundingClientRect().bottom <= window.innerHeight / 2;
+      if (atPageBottom || atArticleEnd) currentId = lastHeading.id;
+
+      setActiveHeadingId(currentId);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
+    const syncToFragment = () => {
+      const fragmentId = getFragmentId();
+      const target = articleHeadings.find((heading) => heading.id === fragmentId);
+      fragmentJump = target ? { target } : null;
+      syncToScroll();
+    };
+
+    const handleScrollEnd = () => {
+      if (!fragmentJump || fragmentJump.landedAt !== undefined) return;
+      syncToScroll();
+      if (fragmentJump?.landedAt === undefined) fragmentJump = null;
+    };
+
+    const handleNavClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a') : null;
+      // A repeat click on the current fragment doesn't trigger hashchange.
+      if (link?.hash === window.location.hash) syncToFragment();
+    };
+
+    window.addEventListener('scroll', syncToScroll, { passive: true });
+    window.addEventListener('resize', syncToScroll);
+    window.addEventListener('hashchange', syncToFragment);
+    document.addEventListener('scrollend', handleScrollEnd);
+    nav?.addEventListener('click', handleNavClick);
+    syncToFragment();
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', syncToScroll);
+      window.removeEventListener('resize', syncToScroll);
+      window.removeEventListener('hashchange', syncToFragment);
+      document.removeEventListener('scrollend', handleScrollEnd);
+      nav?.removeEventListener('click', handleNavClick);
     };
-  }, [headingsInBlogpostContents]);
+  }, [visiblePaths]);
 
-  return (
-    <SidebarContainer>
-      {filteredHeadings.length > 0 && (
-        <>
-          <section>
-            <SectionHeading>Contents</SectionHeading>
-            <TableOfContentsNav id="blogpost-table-of-contents-nav" aria-label="Table of contents">
-              <TableOfContentsHeadings>{renderHeadings(filteredHeadings)}</TableOfContentsHeadings>
-            </TableOfContentsNav>
-          </section>
-        </>
-      )}
-    </SidebarContainer>
+  useEffect(() => {
+    const nav = navRef.current;
+    const list = nav?.firstElementChild;
+    if (!nav || !list) return;
+
+    const syncOverflow = () => {
+      const maxScrollTop = nav.scrollHeight - nav.clientHeight;
+      const canScroll = nav.clientHeight > 0 && maxScrollTop > SCROLL_EDGE_TOLERANCE_PX;
+      const top = canScroll && nav.scrollTop > SCROLL_EDGE_TOLERANCE_PX;
+      const bottom = canScroll && maxScrollTop - nav.scrollTop > SCROLL_EDGE_TOLERANCE_PX;
+      setOverflow((previous) => (previous.top === top && previous.bottom === bottom ? previous : { top, bottom }));
+    };
+
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(syncOverflow);
+    observer?.observe(nav);
+    observer?.observe(list);
+    nav.addEventListener('scroll', syncOverflow, { passive: true });
+    syncOverflow();
+
+    return () => {
+      observer?.disconnect();
+      nav.removeEventListener('scroll', syncOverflow);
+    };
+  }, [hasHeadings]);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!currentHeading || !nav?.clientHeight || nav.scrollHeight <= nav.clientHeight) return;
+
+    const link = nav.querySelector('[aria-current="location"]');
+    if (!link) return;
+
+    const viewport = nav.getBoundingClientRect();
+    const linkBounds = link.getBoundingClientRect();
+    const fadeSize = Math.min(tocFade.sizePx, nav.clientHeight * tocFade.maxViewportFraction);
+    const visibleTop = viewport.top + fadeSize;
+    const visibleBottom = viewport.bottom - fadeSize;
+    if (linkBounds.top < visibleTop) {
+      nav.scrollTop += linkBounds.top - visibleTop;
+    } else if (linkBounds.bottom > visibleBottom) {
+      nav.scrollTop += linkBounds.bottom - visibleBottom;
+    }
+  }, [currentHeading]);
+
+  const renderHeadings = (items: HeadingElement[], depth: number, expanded = true) => (
+    <ol data-expanded={expanded}>
+      {items.map((item, index) => {
+        const isActive = activePath?.[depth - 1] === item;
+        const isCurrent = currentHeading === item;
+
+        return (
+          <li key={index} data-active={isActive}>
+            <a href={`#${encodeURIComponent(item.text)}`} aria-current={isCurrent ? 'location' : undefined}>
+              {item.text}
+            </a>
+            {depth < MAX_VISIBLE_DEPTH &&
+              item.children.length > 0 &&
+              renderHeadings(item.children, depth + 1, isActive)}
+          </li>
+        );
+      })}
+    </ol>
   );
+
+  return hasHeadings ? (
+    <SidebarContainer>
+      <SectionHeading>Contents</SectionHeading>
+      <TableOfContentsNav
+        ref={navRef}
+        id="blogpost-table-of-contents-nav"
+        aria-label="Table of contents"
+        data-overflow-top={overflow.top}
+        data-overflow-bottom={overflow.bottom}
+      >
+        {renderHeadings(headings, 1)}
+      </TableOfContentsNav>
+    </SidebarContainer>
+  ) : null;
 };
